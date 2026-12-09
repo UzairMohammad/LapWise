@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Finder | LapWise</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Lap<span>Wise</span></a><nav class="navlinks"><a href="/">Home</a><a href="/explore">Explore</a><a href="/budget-finder">Budget Finder</a><a href="/recommendations">Recommendations</a><a href="/comparison">Compare</a><a href="/price-estimator">Price Estimator</a><a href="/analytics">Analytics</a></nav></header>
+<main class="container">
+  <a class="back-link" href="/">← Back to home</a>
+  <div class="page-head"><span class="eyebrow">⌁ Smart laptop search</span><h1>Find Your Next Laptop</h1><p>Set your budget and discover laptops that match your pocket and performance needs.</p></div>
+  <form method="POST" class="panel"><div class="field"><label>Maximum Budget (PKR)</label><input type="number" min="1" step="1" name="budget" value="{{ budget if budget is not none else '' }}" placeholder="Example: 150000" required><div class="hint">We'll show matching laptops from lower to higher price.</div></div><div class="form-actions"><button type="submit">⌕ &nbsp; Find Laptops</button></div></form>
+  {% if message %}<div class="notice">{{ message }}</div>{% endif %}
+  {% if laptops %}
+    <div class="results-heading"><div><h2>Laptops Within Your Budget</h2><span>Compare the key specifications and open a Google search for any model.</span></div><span>{{ laptops|length }} laptop(s) found</span></div>
+    <div class="cards">
+      {% for laptop in laptops %}
+        {% set brand = laptop.get('Brand','') %}{% set model_name = laptop.get('Model','Laptop model') %}
+        {% set search_name = (brand ~ ' ' ~ model_name ~ ' laptop Pakistan')|trim %}
+        {% set processor = laptop.get('Processor_Model','N/A') %}
+        <article class="laptop-card">
+          <div class="card-top" aria-hidden="true"></div>
+          <div class="card-body">
+            <span class="pill">{{ brand if brand else 'Laptop' }}</span>
+            <h3><a href="https://www.google.com/search?q={{ search_name|urlencode }}" target="_blank" rel="noopener noreferrer" title="Search {{ brand }} {{ model_name }} on Google">{{ brand }} {{ model_name }}</a></h3>
+            <div class="card-caption">Laptop model · Click name to search online</div>
+            <div class="spec-grid">
+              <div class="spec-chip">Processor<b>{{ processor }}</b></div>
+              <div class="spec-chip">Memory<b>{{ laptop.get('RAM_GB','N/A') }} GB RAM</b></div>
+              <div class="spec-chip">Storage<b>{{ laptop.get('Storage_GB','N/A') }} GB</b></div>
+              <div class="spec-chip">Graphics<b>{{ laptop.get('GPU_Brand','N/A') }}</b></div>
+            </div>
+            <div class="retailer-line">🏪 Available at: <strong>{{ laptop.get('Retailer', 'LapWise dataset') }}</strong>
+              <span class="availability {{ 'in-stock' if laptop.get('Availability') == 'In Stock' else 'out-stock' }}">{{ laptop.get('Availability', 'Check with store') }}</span>
+            </div>
+            <div class="price-row"><div><div class="price-label">Listed price</div><div class="price">PKR {{ "{:,.0f}".format(laptop.get('Price_PKR',0)|float) }}</div></div><span class="pill">Within budget ✓</span></div>
+            <div class="card-actions"><a class="small-btn" href="{{ url_for('laptop_details', laptop_id=laptop.get('Laptop_ID','')) }}">View full specs →</a><a class="small-btn google" href="https://www.google.com/search?q={{ search_name|urlencode }}" target="_blank" rel="noopener noreferrer">Google Search ↗</a>{% if laptop.get('Product_URL') %}<a class="small-btn" href="{{ laptop.get('Product_URL') }}" target="_blank" rel="noopener noreferrer">Visit Store ↗</a>{% endif %}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</main><footer class="footer">LapWise · Intelligent Laptop Price Prediction & Recommendation System</footer>
+
+<div id="lapwise-chat"><button id="lapwise-chat-toggle" aria-label="Open LapWise AI assistant"><svg class="robot-avatar" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<line x1="32" y1="6" x2="32" y2="15" stroke="#8be9f5" stroke-width="3" stroke-linecap="round"/>
+<circle class="antenna-dot" cx="32" cy="5" r="4" fill="#b7e45b"/>
+<rect x="5" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<rect x="52" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<path class="arm" d="M54 42 q8 -3 7 -11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<rect x="11" y="14" width="42" height="38" rx="15" fill="#ffffff"/>
+<rect x="17" y="20" width="30" height="26" rx="11" fill="#102b49"/>
+<circle class="eye" cx="26" cy="31" r="3.4" fill="#65d5e9"/>
+<circle class="eye" cx="38" cy="31" r="3.4" fill="#65d5e9"/>
+<path d="M27 39 q5 4.5 10 0" fill="none" stroke="#65d5e9" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="21.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+<circle cx="42.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+</svg><span>AI</span></button>
+<section id="lapwise-chat-panel"><header><div><strong>LapWise AI</strong><small id="lapwise-chat-mode">Your laptop buying assistant</small></div><button id="lapwise-chat-close">×</button></header>
+<div id="lapwise-chat-messages"><div class="bot-msg">Hi! 👋</div></div>
+<form id="lapwise-chat-form"><input id="lapwise-chat-input" placeholder="Ask LapWise AI..." required><button>➤</button></form></section></div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+<script src="{{ url_for('static', filename='animations.js') }}"></script>
+
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ info.title if category else 'Explore' }} | LapWise</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="topbar"><a class="brand" href="/">Lap<span>Wise</span></a><nav class="navlinks"><a href="/">Home</a><a href="/explore">Explore</a><a href="/budget-finder">Budget Finder</a><a href="/recommendations">Recommendations</a><a href="/comparison">Compare</a><a href="/price-estimator">Price Estimator</a><a href="/analytics">Analytics</a></nav></header>
+
+<main class="container"><a class="back-link" href="/">← Back to home</a>
+
+{% if not category %}
+<div class="page-head"><span class="eyebrow">Start here</span><h1>What are you looking for?</h1><p>Choose a category and LapWise will help you find the right option for your budget.</p></div>
+<div class="category-grid">
+  {% for key, item in categories.items() %}
+  <a class="category-card" href="/explore/{{ key }}">
+    <div class="category-icon">{{ item.icon }}</div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description }}</p>
+    <strong>Explore {{ item.title }} →</strong>
+  </a>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="page-head"><span class="eyebrow">{{ info.icon }} LapWise {{ info.title }}</span><h1>{{ info.title }}</h1><p>{{ info.description }}</p></div>
+
+<div class="category-tabs">
+  {% for key, item in categories.items() %}
+  <a class="category-tab {% if key == category %}active{% endif %}" href="/explore/{{ key }}">{{ item.icon }} {{ item.title }}</a>
+  {% endfor %}
+</div>
+
+{% if category == 'laptops' %}
+<div class="feature-grid" style="margin-bottom:28px">
+  <a class="feature-card" href="/budget-finder"><div class="feature-icon">◈</div><h3>Budget Finder</h3><p>Find laptops listed within the budget you have in mind.</p><strong>Explore laptops →</strong></a>
+  <a class="feature-card" href="/recommendations"><div class="feature-icon">✧</div><h3>Smart Recommendations</h3><p>Options suited to programming, gaming, AI, editing and office work.</p><strong>Find your match →</strong></a>
+  <a class="feature-card" href="/price-estimator"><div class="feature-icon">₨</div><h3>Price Estimator</h3><p>Pick your specifications and estimate the budget you will need.</p><strong>Estimate budget →</strong></a>
+  <a class="feature-card" href="/comparison"><div class="feature-icon">⇄</div><h3>Laptop Comparison</h3><p>Compare two or three laptops side by side before making a choice.</p><strong>Compare laptops →</strong></a>
+</div>
+{% endif %}
+
+<form method="GET" class="panel">
+  <div class="form-grid">
+    <div class="field"><label>Maximum Budget (PKR)</label><input type="number" min="1" name="budget" value="{{ selected.budget }}" placeholder="Example: 100000"></div>
+    {% if types %}
+    <div class="field"><label>Type</label><select name="type"><option value="">All types</option>{% for type in types %}<option value="{{ type }}" {% if selected.type == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></div>
+    <div class="field"><label>Use</label><select name="usage"><option value="">Any use</option>{% for usage in ['Study','Drawing','Gaming','Office','Entertainment','Programming'] %}<option value="{{ usage }}" {% if selected.usage == usage %}selected{% endif %}>{{ usage }}</option>{% endfor %}</select></div>
+    {% endif %}
+    <div class="field"><label>Sort By</label><select name="sort">
+      <option value="value" {% if selected.sort == 'value' %}selected{% endif %}>Best value</option>
+      <option value="price_low" {% if selected.sort == 'price_low' %}selected{% endif %}>Price: low to high</option>
+      <option value="price_high" {% if selected.sort == 'price_high' %}selected{% endif %}>Price: high to low</option>
+    </select></div>
+  </div>
+  <div class="form-actions"><button type="submit">Apply Filters</button></div>
+</form>
+
+{% if items %}
+<div class="results-heading"><div><h2>{{ info.title }}</h2><span>{{ items|length }} item(s) found</span></div></div>
+<div class="cards">
+  {% for item in items %}
+  <article class="laptop-card">
+    <div class="card-top" aria-hidden="true"></div>
+    <div class="card-body">
+      <span class="pill">{{ item.type if item.type else info.title }}</span>
+      <h3><a href="{{ item.google }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a></h3>
+      <div class="card-caption">{{ item.specs }}</div>
+      {% if item.usage %}<p style="margin-top:10px">Best for: <strong>{{ item.usage }}</strong></p>{% endif %}
+
+      <div class="retailer-line">🏪 Available at: <strong>{{ item.retailer }}</strong>
+        <span class="availability {{ 'in-stock' if item.availability == 'In Stock' else 'out-stock' }}">{{ item.availability }}</span>
+      </div>
+      <div class="price-row"><div><div class="price-label">Price</div><div class="price">PKR {{ "{:,}".format(item.price|int) }}</div></div>{% if item.score is not none %}<span class="pill">Value {{ item.score }}/100</span>{% endif %}</div>
+      <div class="card-actions">
+        {% if category == 'laptops' %}<a class="small-btn" href="{{ item.url }}">View full specs →</a>{% endif %}
+        {% if item.product_url %}<a class="small-btn" href="{{ item.product_url }}" target="_blank" rel="noopener noreferrer">Visit Store ↗</a>{% endif %}
+        <a class="small-btn google" href="{{ item.google }}" target="_blank" rel="noopener noreferrer">Google Search ↗</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="notice">No {{ info.title|lower }} found with these filters. Try a higher budget or clear the filters.</div>
+{% endif %}
+
+{% if category != 'laptops' %}
+<p class="hint" style="margin-top:22px">Starter catalogue: prices are approximate market estimates in PKR and can be updated anytime in <code>dataset/processed/tablets_accessories.csv</code>.</p>
+{% endif %}
+{% endif %}
+</main>
+<footer class="footer">LapWise · Intelligent Laptop Price Prediction &amp; Recommendation System</footer>
+<div id="lapwise-chat"><button id="lapwise-chat-toggle" aria-label="Open LapWise AI assistant"><svg class="robot-avatar" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<line x1="32" y1="6" x2="32" y2="15" stroke="#8be9f5" stroke-width="3" stroke-linecap="round"/>
+<circle class="antenna-dot" cx="32" cy="5" r="4" fill="#b7e45b"/>
+<rect x="5" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<rect x="52" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<path class="arm" d="M54 42 q8 -3 7 -11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<rect x="11" y="14" width="42" height="38" rx="15" fill="#ffffff"/>
+<rect x="17" y="20" width="30" height="26" rx="11" fill="#102b49"/>
+<circle class="eye" cx="26" cy="31" r="3.4" fill="#65d5e9"/>
+<circle class="eye" cx="38" cy="31" r="3.4" fill="#65d5e9"/>
+<path d="M27 39 q5 4.5 10 0" fill="none" stroke="#65d5e9" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="21.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+<circle cx="42.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+</svg><span>AI</span></button>
+<section id="lapwise-chat-panel"><header><div><strong>LapWise AI</strong><small id="lapwise-chat-mode">Your laptop buying assistant</small></div><button id="lapwise-chat-close">×</button></header>
+<div id="lapwise-chat-messages"><div class="bot-msg">Hi! 👋</div></div>
+<form id="lapwise-chat-form"><input id="lapwise-chat-input" placeholder="Ask LapWise AI..." required><button>➤</button></form></section></div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+<script src="{{ url_for('static', filename='animations.js') }}"></script>
+</body></html>

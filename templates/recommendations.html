@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recommendations | LapWise</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .recommendation-form {
+            max-width: 760px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 22px;
+            background: white;
+            border: 1px solid #e2eaf2;
+            box-shadow: 0 12px 35px rgba(20, 45, 75, 0.09);
+        }
+
+        .recommendation-form .form-field {
+            margin-bottom: 25px;
+        }
+
+        .recommendation-form label {
+            display: block;
+            margin-bottom: 10px;
+            color: #183653;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .recommendation-form select,
+        .recommendation-form input {
+            width: 100%;
+            height: 55px;
+            padding: 0 17px;
+            border: 1.5px solid #dce6f0;
+            border-radius: 13px;
+            background: #f8fbff;
+            color: #203b57;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+            box-sizing: border-box;
+        }
+
+        .recommendation-form select:focus,
+        .recommendation-form input:focus {
+            border-color: #159fc5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(21, 159, 197, 0.12);
+        }
+
+        .recommendation-form input::placeholder {
+            color: #9aaabd;
+        }
+
+        .recommendation-form .form-actions {
+            margin-top: 30px;
+        }
+
+        .recommendation-form button {
+            width: 100%;
+            min-height: 54px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #1769b2, #159fc5);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .recommendation-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(21, 125, 180, 0.25);
+        }
+
+        .recommendation-note {
+            margin-top: 12px;
+            color: #8292a5;
+            font-size: 12px;
+        }
+
+        .value-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e8f7ef;
+            color: #16804b;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        @media(max-width:600px) {
+            .recommendation-form {
+                padding: 22px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">Lap<span>Wise</span></a>
+
+    <nav class="navlinks">
+        <a href="/">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/budget-finder">Budget Finder</a>
+        <a href="/recommendations">Recommendations</a>
+        <a href="/comparison">Compare</a>
+        <a href="/price-estimator">Price Estimator</a>
+        <a href="/analytics">Analytics</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a class="back-link" href="/">← Back to home</a>
+
+    <div class="page-head">
+        <span class="eyebrow">Find your perfect laptop</span>
+        <h1>Smart Recommendations</h1>
+        <p>Tell us your purpose and budget. We'll find suitable laptops for you.</p>
+    </div>
+
+    <form method="POST" class="recommendation-form">
+
+        <div class="form-field">
+            <label for="usage">What will you use your laptop for?</label>
+
+            <select name="usage" id="usage" required>
+                <option value="">Select your purpose</option>
+
+                {% for item in [
+                    "Programming",
+                    "Gaming",
+                    "AI / Machine Learning",
+                    "Video Editing",
+                    "Office Work"
+                ] %}
+
+                <option value="{{ item }}"
+                    {% if usage == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="budget">Maximum Budget (PKR)</label>
+
+            <input
+                type="number"
+                name="budget"
+                id="budget"
+                min="1"
+                placeholder="Enter your maximum budget (e.g. 100000)"
+            >
+
+            <div class="recommendation-note">
+                Leave this empty if you have no specific budget.
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">
+                Find My Laptop →
+            </button>
+        </div>
+
+    </form>
+
+    {% if message %}
+        <div class="notice">{{ message }}</div>
+    {% endif %}
+
+    {% if laptops %}
+
+        <h2 class="section-title">Your Recommended Laptops</h2>
+
+        <div class="cards">
+
+            {% for laptop in laptops %}
+
+            <article class="laptop-card">
+
+                <span class="pill">
+                    {{ laptop.get('Brand', 'Laptop') }}
+                </span>
+
+                <h3>
+                    {{ laptop.get('Model', 'Model not listed') }}
+                </h3>
+
+                <p>
+                    Processor:
+                    {{ laptop.get('Processor_Model', 'N/A') }}
+                </p>
+
+                <p>
+                    RAM: {{ laptop.get('RAM_GB', 'N/A') }} GB
+                    ·
+                    Storage: {{ laptop.get('Storage_GB', 'N/A') }} GB
+                </p>
+
+                <p>
+                    Graphics: {{ laptop.get('GPU_Model', 'N/A') }}
+                </p>
+
+                <div class="price">
+                    PKR {{ "{:,.0f}".format(laptop.get('Price_PKR', 0)|float) }}
+                </div>
+
+                <div class="retailer-line">🏪 Available at:
+                    <strong>{{ laptop.get('Retailer', 'LapWise dataset') }}</strong>
+                    <span class="availability {{ 'in-stock' if laptop.get('Availability') == 'In Stock' else 'out-stock' }}">{{ laptop.get('Availability', 'Check with store') }}</span>
+                </div>
+
+                <a class="small-btn"
+                   href="{{ url_for('laptop_details', laptop_id=laptop.get('Laptop_ID', '')) }}">
+                    View Details →
+                </a>
+
+                {% if laptop.get('Product_URL') %}
+                <a class="small-btn" href="{{ laptop.get('Product_URL') }}" target="_blank" rel="noopener noreferrer">
+                    Visit Store ↗
+                </a>
+                {% endif %}
+
+                <span class="value-badge">
+                    ★ Value Score: {{ laptop.get('Value_Score', 0) }}/100
+                </span>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    LapWise · Intelligent Laptop Price Prediction & Recommendation System
+</footer>
+
+
+<!-- LapWise AI Assistant -->
+
+<div id="lapwise-chat">
+
+    <button id="lapwise-chat-toggle" aria-label="Open LapWise AI assistant"><svg class="robot-avatar" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<line x1="32" y1="6" x2="32" y2="15" stroke="#8be9f5" stroke-width="3" stroke-linecap="round"/>
+<circle class="antenna-dot" cx="32" cy="5" r="4" fill="#b7e45b"/>
+<rect x="5" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<rect x="52" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<path class="arm" d="M54 42 q8 -3 7 -11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<rect x="11" y="14" width="42" height="38" rx="15" fill="#ffffff"/>
+<rect x="17" y="20" width="30" height="26" rx="11" fill="#102b49"/>
+<circle class="eye" cx="26" cy="31" r="3.4" fill="#65d5e9"/>
+<circle class="eye" cx="38" cy="31" r="3.4" fill="#65d5e9"/>
+<path d="M27 39 q5 4.5 10 0" fill="none" stroke="#65d5e9" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="21.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+<circle cx="42.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+</svg><span>AI</span></button>
+
+    <section id="lapwise-chat-panel">
+
+        <header>
+            <div>
+                <strong>LapWise AI</strong>
+                <small id="lapwise-chat-mode">Your laptop buying assistant</small>
+            </div>
+
+            <button id="lapwise-chat-close">×</button>
+        </header>
+
+        <div id="lapwise-chat-messages">
+            <div class="bot-msg">Hi! 👋</div>
+        </div>
+
+        <form id="lapwise-chat-form">
+            <input
+                id="lapwise-chat-input"
+                placeholder="Ask LapWise AI..."
+                required
+            >
+            <button>➤</button>
+        </form>
+
+    </section>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+<script src="{{ url_for('static', filename='animations.js') }}"></script>
+
+</body>
+</html>

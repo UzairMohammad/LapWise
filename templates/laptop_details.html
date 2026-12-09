@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Laptop Details | LapWise</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="topbar"><a class="brand" href="/">Lap<span>Wise</span></a><nav class="navlinks"><a href="/">Home</a><a href="/explore">Explore</a><a href="/budget-finder">Budget Finder</a><a href="/recommendations">Recommendations</a><a href="/comparison">Compare</a><a href="/price-estimator">Price Estimator</a><a href="/analytics">Analytics</a></nav></header>
+
+<main class="container"><a class="back-link" href="/">← Back to home</a><div class="page-head"><span class="eyebrow">Laptop information</span><h1>{{ laptop.get('Brand','') }} {{ laptop.get('Model','Laptop Details') }}</h1><p>Complete specifications available in the LapWise dataset.</p><div class="price-big">PKR {{ "{:,.0f}".format(laptop.get('Price_PKR',0)|float) }}</div>
+<div class="retailer-banner">🏪 Available at: <strong>{{ laptop.get('Retailer', 'LapWise dataset') }}</strong>
+<span class="availability {{ 'in-stock' if laptop.get('Availability') == 'In Stock' else 'out-stock' }}">{{ laptop.get('Availability', 'Check with store') }}</span>
+{% if laptop.get('Product_URL') %}<a class="small-btn" href="{{ laptop.get('Product_URL') }}" target="_blank" rel="noopener noreferrer">Visit Store ↗</a>{% endif %}
+</div></div>
+{% for section, fields in specification_sections.items() %}<section class="section-block"><h2>{{ section }}</h2><div class="table-wrap"><table><tbody>{% for item in fields %}<tr><td>{{ item[0] }}</td><td>{{ laptop.get(item[1],'N/A') }}{% if item|length>2 and laptop.get(item[1]) not in ['N/A',None,''] %}{{ item[2] }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}</main>
+<footer class="footer">LapWise · Intelligent Laptop Price Prediction & Recommendation System</footer>
+<div id="lapwise-chat"><button id="lapwise-chat-toggle" aria-label="Open LapWise AI assistant"><svg class="robot-avatar" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<line x1="32" y1="6" x2="32" y2="15" stroke="#8be9f5" stroke-width="3" stroke-linecap="round"/>
+<circle class="antenna-dot" cx="32" cy="5" r="4" fill="#b7e45b"/>
+<rect x="5" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<rect x="52" y="27" width="7" height="14" rx="3.5" fill="#8be9f5"/>
+<path class="arm" d="M54 42 q8 -3 7 -11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<rect x="11" y="14" width="42" height="38" rx="15" fill="#ffffff"/>
+<rect x="17" y="20" width="30" height="26" rx="11" fill="#102b49"/>
+<circle class="eye" cx="26" cy="31" r="3.4" fill="#65d5e9"/>
+<circle class="eye" cx="38" cy="31" r="3.4" fill="#65d5e9"/>
+<path d="M27 39 q5 4.5 10 0" fill="none" stroke="#65d5e9" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="21.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+<circle cx="42.5" cy="38" r="2.6" fill="#ffb3c7" opacity=".85"/>
+</svg><span>AI</span></button>
+<section id="lapwise-chat-panel"><header><div><strong>LapWise AI</strong><small id="lapwise-chat-mode">Your laptop buying assistant</small></div><button id="lapwise-chat-close">×</button></header>
+<div id="lapwise-chat-messages"><div class="bot-msg">Hi! 👋</div></div>
+<form id="lapwise-chat-form"><input id="lapwise-chat-input" placeholder="Ask LapWise AI..." required><button>➤</button></form></section></div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+<script src="{{ url_for('static', filename='animations.js') }}"></script>
+
+</body></html>

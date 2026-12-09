@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--bg:#edf2f7;--surface:#fff;--surface2:#f4f7fb;--ink:#17283d;--muted:#718096;--navy:#101e32;--navy2:#1b3452;--blue:#1769d2;--cyan:#21b8d5;--lime:#b7e45b;--line:#dce5ef;--soft:#e8f2ff;--shadow:0 14px 36px rgba(17,38,63,.09);--shadow-hover:0 24px 48px rgba(17,38,63,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 8% 4%,#f8fbff 0,transparent 28%),var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:var(--blue);text-decoration:none;transition:.22s}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,25,44,.97);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);padding:13px max(5%,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 28px rgba(9,25,43,.18)}.brand{font:800 25px Manrope,sans-serif;color:#fff;letter-spacing:-1px;white-space:nowrap}.brand:before{content:'▰';display:inline-block;color:var(--cyan);font-size:22px;margin-right:8px;transform:skew(-12deg)}.brand span{color:#79d8ef}.navlinks{display:flex;gap:19px;flex-wrap:wrap}.navlinks a{font-size:13px;font-weight:700;color:#d5e2ef}.navlinks a:hover{color:#8be9f5;transform:translateY(-2px)}
+.container{width:min(1180px,91%);margin:0 auto;padding:38px 0 72px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 25%,rgba(33,184,213,.2),transparent 28%),radial-gradient(circle at 12% 100%,rgba(23,105,210,.28),transparent 34%),linear-gradient(120deg,#0a192c,#173657 62%,#102b49);padding:88px 5%;text-align:center;border-bottom:4px solid var(--cyan);color:#fff}.hero:after{content:' LAPWISE  /  PERFORMANCE SERIES ';position:absolute;right:-30px;bottom:22px;transform:rotate(-8deg);font:800 12px Manrope;letter-spacing:4px;color:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.09);padding:12px 25px;pointer-events:none}.eyebrow{display:inline-block;background:rgba(36,190,214,.12);border:1px solid rgba(89,214,233,.45);color:#8be6f4;border-radius:30px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font:800 clamp(38px,6vw,68px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:20px auto 16px;max-width:850px;position:relative;z-index:1}.hero h1 em{font-style:normal;color:#65d5e9}.hero p,.intro{color:#c4d5e6;max-width:720px;margin:0 auto 28px;font-size:16px;position:relative;z-index:1}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;background:linear-gradient(135deg,#1769d2,#21b8d5);color:#fff;padding:13px 21px;font:800 14px 'DM Sans';cursor:pointer;box-shadow:0 9px 22px rgba(20,117,185,.23);transition:transform .24s,box-shadow .24s,filter .24s}.btn:hover,button:hover{color:white;transform:translateY(-3px);box-shadow:0 15px 28px rgba(20,117,185,.3);filter:brightness(1.06)}
+.section-title{text-align:center;margin:0 0 8px;font:800 30px Manrope;color:var(--navy)}.section-sub{text-align:center;color:var(--muted);margin:0 0 30px}.feature-grid,.cards,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:21px}.feature-card,.panel,.stat,.laptop-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.feature-card{padding:25px;display:block;color:var(--ink);transition:.28s;position:relative;overflow:hidden}.feature-card:before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(var(--cyan),var(--blue));opacity:0;transition:.25s}.feature-card:hover,.laptop-card:hover{transform:translateY(-7px);border-color:#8ec9e7;box-shadow:var(--shadow-hover);color:var(--ink)}.feature-card:hover:before{opacity:1}.feature-icon{width:50px;height:50px;border-radius:14px;background:linear-gradient(145deg,#e1f6fa,#e6f0fb);display:grid;place-items:center;font-size:24px;margin-bottom:18px;color:var(--blue)}.feature-card h3,.laptop-card h3{font:800 19px Manrope;margin:0 0 8px;color:var(--navy)}.feature-card p,.laptop-card p{color:var(--muted);font-size:14px;margin:0 0 13px}
+.page-head{text-align:center;margin:8px 0 30px}.page-head h1{font:800 clamp(30px,4vw,42px) Manrope;margin:12px 0 8px;letter-spacing:-1px;color:var(--navy)}.page-head p{color:var(--muted);margin:0}.panel{padding:28px;margin:20px 0}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.field label{display:block;font-size:13px;font-weight:800;margin:0 0 7px;color:#334b64}.field select,.field input,select,input{width:100%;padding:12px 13px;border:1px solid #d4e0eb;border-radius:10px;background:#fbfdff;color:var(--ink);font:500 14px 'DM Sans';outline:none;transition:.2s}.field select:focus,.field input:focus,select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,184,207,.14)}.hint{font-size:12px;color:#8292a5;margin-top:6px}.form-actions{margin-top:22px}.form-actions button{min-width:210px}.notice{padding:15px 18px;border-radius:12px;margin:18px 0;background:#fff4e8;border:1px solid #f1d4aa;color:#82551c}.success{background:#eaf8f2;border:1px solid #bce4d0;color:#236348;text-align:center;padding:22px;border-radius:15px;margin-top:22px}.price-big{font:800 34px Manrope;color:#18835f;margin-top:5px}.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:22px 0}.stat{padding:22px}.stat span{color:var(--muted);font-size:13px;font-weight:700}.stat strong{display:block;font:800 24px Manrope;color:var(--blue);margin-top:7px}
+/* Laptop finder cards */
+.cards{grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:24px}.laptop-card{padding:0;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s;position:relative;display:flex;flex-direction:column}.laptop-card .card-top{height:145px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,rgba(37,178,219,.3),transparent 48%),linear-gradient(135deg,#101f34,#1d3c5e 65%,#102943)}.laptop-card .card-top:before{content:'';position:absolute;width:148px;height:91px;left:50%;top:17px;transform:translateX(-50%);border:5px solid #b9c9d8;border-bottom:8px solid #7d93a9;border-radius:8px 8px 4px 4px;background:linear-gradient(135deg,#142e49,#2672a5 55%,#1ad0d9);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 20px rgba(255,255,255,.13)}.laptop-card .card-top:after{content:'';position:absolute;width:190px;height:9px;left:50%;top:109px;transform:translateX(-50%);background:linear-gradient(#dce5ed,#8298ac);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:2px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.25))}.card-body{padding:22px;display:flex;flex-direction:column;flex:1}.laptop-card .pill{margin-bottom:8px;align-self:flex-start}.laptop-card h3{font-size:18px;line-height:1.35;margin:4px 0 13px}.laptop-card h3 a{color:var(--navy);display:inline}.laptop-card h3 a:after{content:'  ↗';font-size:14px;color:var(--blue)}.laptop-card h3 a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}.card-caption{font-size:11px;color:#8392a5;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-top:-7px}.laptop-card .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.spec-chip{background:linear-gradient(145deg,#f7faff,#eef4fa);border:1px solid #e0e9f2;border-radius:11px;padding:10px 11px;font-size:11px;color:#77889c;min-width:0}.spec-chip:before{content:'◆';font-size:8px;color:#21a9c8;margin-right:5px}.spec-chip b{display:block;color:#203b57;font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e8eef4;padding-top:14px;margin-top:auto}.laptop-card .price{font:800 22px Manrope;color:#1266b5;margin:0}.price-label{font-size:10px;color:#8a99aa;text-transform:uppercase;font-weight:800;letter-spacing:.7px}.card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.small-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:9px;background:#eaf2fc;color:#145f94;font-size:12px;font-weight:800;border:1px solid #d4e4f5;transition:.2s;flex:1}.small-btn:hover{background:var(--blue);color:white;border-color:var(--blue);transform:translateY(-2px)}.small-btn.google{background:#101f34;color:#fff;border-color:#101f34}.small-btn.google:hover{background:#1769d2;border-color:#1769d2}.pill{display:inline-block;background:#e8f5fa;color:#12658a;border:1px solid #d2edf4;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{background:#eaf2f8;color:#234866;font-weight:800}td:first-child{font-weight:700;color:#435d75}tr:hover td{background:#f5fbfe}.section-block{margin:28px 0}.section-block h2{font:700 21px Manrope}.footer{text-align:center;padding:25px;color:#8494a6;border-top:1px solid var(--line);font-size:13px;background:#f7fafd}.back-link{display:inline-block;margin-bottom:15px;font-weight:800;color:var(--blue)}.empty{text-align:center;color:var(--muted);padding:25px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.toolbar select{max-width:100%}.results-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 0 18px}.results-heading h2{margin:0;font:800 25px Manrope;color:var(--navy)}.results-heading span{color:var(--muted);font-size:13px}
+@media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.hero{padding:65px 6%}.hero:after{display:none}.panel{padding:20px}.container{padding-top:25px}.results-heading{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}}
+
+
+/* Floating LapWise AI assistant */
+#lapwise-chat-toggle{position:fixed;right:24px;bottom:24px;z-index:1000;width:66px;height:66px;border:3px solid white;border-radius:50%;background:linear-gradient(145deg,#1769d2,#102b49);color:white;font-size:30px;font-weight:800;box-shadow:0 8px 28px #102b4955,0 0 0 6px #21b8d522;cursor:pointer;transition:.2s}
+#lapwise-chat-toggle span{position:absolute;right:3px;bottom:5px;font-size:10px;background:#21b8d5;border-radius:10px;padding:2px 5px}#lapwise-chat-toggle:hover{transform:translateY(-4px) scale(1.04)}
+#lapwise-chat-panel{display:none;position:fixed;right:24px;bottom:104px;z-index:1001;width:min(370px,calc(100vw - 28px));height:490px;max-height:70vh;background:white;border:1px solid #dce5ef;border-radius:20px;box-shadow:0 18px 55px #0a192c44;overflow:hidden}
+#lapwise-chat-panel.open{display:flex;flex-direction:column}#lapwise-chat-panel header{background:linear-gradient(110deg,#101e32,#1769a5);color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}#lapwise-chat-panel header strong,#lapwise-chat-panel header small{display:block}#lapwise-chat-panel header small{font-size:11px;opacity:.8}#lapwise-chat-close{border:0;background:none;color:white;font-size:27px;cursor:pointer}
+#lapwise-chat-messages{padding:13px;overflow:auto;flex:1;background:#f5f8fc;font-size:13px}.bot-msg,.user-msg{padding:10px 12px;border-radius:13px;margin-bottom:10px;max-width:92%;overflow-wrap:anywhere}.bot-msg{background:white;border:1px solid #e1e8f0}.user-msg{background:#dceeff;margin-left:auto}
+.ai-result{background:white;border:1px solid #dce5ef;border-radius:12px;padding:10px;margin:8px 0;overflow-wrap:anywhere}.ai-result p{margin:5px 0}.ai-result a{font-size:12px;font-weight:700}
+#lapwise-chat-form{display:flex;padding:10px;border-top:1px solid #e2e9f1;gap:8px}#lapwise-chat-form input{min-width:0;flex:1;border:1px solid #d6e0eb;border-radius:22px;padding:11px}#lapwise-chat-form button{border:0;border-radius:50%;width:42px;background:#1769d2;color:white}
+.value-badge{display:inline-block;margin:8px 0;padding:5px 10px;border-radius:20px;background:#e7f6ed;color:#21613b;font-weight:800;font-size:12px}
+@media(max-width:600px){#lapwise-chat-toggle{right:16px;bottom:16px;width:60px;height:60px}#lapwise-chat-panel{right:12px;bottom:88px;width:calc(100vw - 24px);height:65vh}}
+
+/* Category selection (laptops / tablets / accessories) */
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:21px;margin:0 0 10px}
+.category-card{background:linear-gradient(150deg,#102b49,#1769a5);border:1px solid #1d4e79;border-radius:18px;box-shadow:var(--shadow);padding:28px 25px;display:block;color:#dcebf7;transition:.28s}
+.category-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover);color:#fff}
+.category-icon{font-size:42px;line-height:1;color:#65d5e9;margin-bottom:14px}
+.category-card h3{font:800 22px Manrope;margin:0 0 8px;color:#fff}
+.category-card p{color:#bcd4e8;font-size:14px;margin:0 0 14px}
+.category-card strong{color:#8be9f5;font-size:14px}
+.category-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 26px}
+.category-tab{padding:10px 18px;border-radius:30px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:13px;color:#334b64;box-shadow:var(--shadow)}
+.category-tab:hover{color:var(--blue);transform:translateY(-2px)}
+.category-tab.active{background:linear-gradient(135deg,#1769d2,#21b8d5);color:#fff;border-color:transparent}
+
+/* Price estimator */
+.estimator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.spec-block{position:relative;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:20px 16px 16px}
+.spec-number{position:absolute;top:-11px;left:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#1769d2,#21b8d5);color:#fff;font:800 12px 'DM Sans';display:grid;place-items:center;box-shadow:0 5px 12px rgba(20,117,185,.35)}
+.spec-block label{display:block;font-size:13px;font-weight:800;margin:2px 0 8px;color:#334b64}
+.estimate-result{text-align:center;background:linear-gradient(140deg,#0a192c,#173657 65%,#102b49);color:#dcebf7;border-radius:20px;padding:38px 24px;margin:28px 0;box-shadow:var(--shadow-hover)}
+.estimate-price{font:800 clamp(36px,6vw,56px) Manrope;color:#fff;letter-spacing:-1px;margin:14px 0 6px}
+.estimate-result p{max-width:640px;margin:8px auto;color:#c4d5e6}
+.estimate-result .hint{color:#93aec6}
+.estimate-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+.estimate-meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:7px 14px;font-size:13px}
+
+/* Chat replies keep line breaks / bullet lists readable */
+.bot-msg,.user-msg{white-space:pre-wrap}
+
+/* ==========================================================================
+   Motion & polish: animated avatar, page entrance, hover effects,
+   scroll reveal, responsive refinements.
+   ========================================================================== */
+::selection{background:#21b8d5;color:#fff}
+:focus-visible{outline:3px solid rgba(33,184,213,.55);outline-offset:2px}
+
+/* --- Page entrance --- */
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.hero .eyebrow{animation:riseIn .7s ease both}
+.hero h1{animation:riseIn .8s .12s ease both}
+.hero p{animation:riseIn .8s .24s ease both}
+.hero .btn{animation:riseIn .8s .36s ease both}
+.page-head{animation:riseIn .65s ease both}
+.topbar{animation:fadeIn .5s ease both}
+
+/* --- Animated hero background --- */
+.hero{background:radial-gradient(600px circle at var(--mx,80%) var(--my,25%),rgba(33,184,213,.28),transparent 45%),radial-gradient(circle at 12% 100%,rgba(23,105,210,.32),transparent 34%),linear-gradient(120deg,#0a192c,#173657 62%,#102b49);background-size:100% 100%,100% 100%,180% 180%;animation:heroGradient 14s ease-in-out infinite alternate}
+@keyframes heroGradient{from{background-position:0 0,0 0,0% 50%}to{background-position:0 0,0 0,100% 50%}}
+.hero:before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;right:-90px;top:-120px;background:radial-gradient(circle,rgba(101,213,233,.35),transparent 65%);filter:blur(6px);animation:floatOrb 7s ease-in-out infinite;pointer-events:none}
+@keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(34px) scale(1.08)}}
+
+/* --- Navigation --- */
+.brand{transition:transform .25s ease}
+.brand:hover{transform:translateY(-1px) scale(1.02);color:#fff}
+.navlinks a{position:relative;padding-bottom:3px}
+.navlinks a:after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,#21b8d5,#b7e45b);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.navlinks a:hover:after{transform:scaleX(1)}
+
+/* --- Buttons: shine sweep + press feedback --- */
+.btn,button{position:relative;overflow:hidden}
+.btn:after,button[type=submit]:after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover:after,button[type=submit]:hover:after{left:125%}
+.btn:active,button:active{transform:translateY(0) scale(.97)}
+
+/* --- Cards: entrance, shine, icon motion --- */
+.feature-card,.category-card,.laptop-card{will-change:transform}
+.feature-card:after,.category-card:after{content:'';position:absolute;top:0;left:-90%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(33,184,213,.16),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.feature-card:hover:after,.category-card:hover:after{left:130%}
+.category-card{position:relative;overflow:hidden;background-size:170% 170%;animation:heroGradient 10s ease-in-out infinite alternate}
+.feature-icon,.category-icon{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.feature-card:hover .feature-icon{transform:translateY(-4px) rotate(-6deg) scale(1.12)}
+.category-card:hover .category-icon{transform:translateY(-5px) scale(1.14);animation:iconWiggle .6s ease}
+@keyframes iconWiggle{0%,100%{rotate:0deg}30%{rotate:-7deg}65%{rotate:6deg}}
+.laptop-card .card-top:before{transition:transform .45s ease}
+.laptop-card:hover .card-top:before{transform:translateX(-50%) translateY(-5px) scale(1.04)}
+.small-btn{transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.small-btn:hover{box-shadow:0 8px 18px rgba(23,105,210,.25)}
+.stat{transition:transform .3s ease,box-shadow .3s ease}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+tbody tr{transition:background .2s ease}
+input,select{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+input:focus,select:focus{transform:translateY(-1px)}
+.spec-block{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.spec-block:hover,.spec-block:focus-within{transform:translateY(-4px);border-color:#8ec9e7;box-shadow:var(--shadow)}
+.estimate-result{animation:estimatePop .7s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes estimatePop{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* --- Scroll reveal (classes added by animations.js) --- */
+.will-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.32,1),box-shadow .3s ease,border-color .3s ease}
+.will-reveal.revealed{opacity:1;transform:translateY(0)}
+
+/* --- Cute animated robot avatar (chat button + header) --- */
+#lapwise-chat-toggle{width:74px;height:74px;display:grid;place-items:center;overflow:visible;animation:avatarFloat 3.2s ease-in-out infinite}
+#lapwise-chat-toggle:before{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(33,184,213,.55);animation:avatarPulse 2.4s ease-out infinite;pointer-events:none}
+#lapwise-chat-toggle:hover{animation-play-state:paused;transform:translateY(-4px) scale(1.07) rotate(-3deg)}
+@keyframes avatarFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes avatarPulse{0%{transform:scale(.92);opacity:.9}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+.robot-avatar{width:52px;height:52px;display:block;filter:drop-shadow(0 4px 8px rgba(10,25,44,.35))}
+.robot-avatar .eye{transform-origin:center;transform-box:fill-box;animation:robotBlink 4.2s infinite}
+@keyframes robotBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.robot-avatar .antenna-dot{animation:antennaGlow 1.8s ease-in-out infinite}
+@keyframes antennaGlow{0%,100%{opacity:1}50%{opacity:.35}}
+.robot-avatar .arm{transform-origin:top center;transform-box:fill-box;animation:robotWave 3.2s ease-in-out infinite}
+@keyframes robotWave{0%,70%,100%{transform:rotate(0deg)}78%{transform:rotate(-28deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-18deg)}}
+.chat-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;margin-right:11px;animation:avatarFloat 3.2s ease-in-out infinite}
+.chat-avatar .robot-avatar{width:34px;height:34px;filter:none}
+#lapwise-chat-panel header>div{flex:1}
+
+/* --- Chat panel + messages --- */
+#lapwise-chat-panel{display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(18px) scale(.95);transform-origin:bottom right;transition:opacity .32s ease,transform .38s cubic-bezier(.34,1.35,.64,1),visibility .32s;pointer-events:none}
+#lapwise-chat-panel.open{display:flex;opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+.bot-msg,.user-msg,.ai-result{animation:messageIn .38s cubic-bezier(.22,.9,.32,1) both}
+@keyframes messageIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.bot-msg.typing:after{content:' ●●●';color:#21b8d5;letter-spacing:2px;animation:typingDots 1s ease-in-out infinite}
+@keyframes typingDots{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* --- Responsive polish --- */
+@media(max-width:900px){
+  .navlinks{gap:13px}
+  .navlinks a{font-size:12px}
+  .hero{padding:72px 6%}
+  .category-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+@media(max-width:600px){
+  .topbar{align-items:center;text-align:center}
+  .navlinks{justify-content:center}
+  .hero{padding:56px 6% 62px}
+  .hero h1{letter-spacing:-1px}
+  .section-title{font-size:25px}
+  .category-grid,.feature-grid,.stats,.estimator-grid{grid-template-columns:1fr}
+  .category-card,.feature-card{padding:22px}
+  .form-actions button{width:100%}
+  .estimate-meta span{width:100%}
+  #lapwise-chat-toggle{width:66px;height:66px;right:16px;bottom:16px}
+  .robot-avatar{width:46px;height:46px}
+  .container{width:93%;padding:28px 0 56px}
+  .panel{padding:20px 16px}
+}
+
+/* --- Respect reduced-motion preferences --- */
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .will-reveal{opacity:1;transform:none}
+}
+
+/* Provider / availability on product cards */
+.retailer-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px;padding:9px 12px;background:#f0f7ff;border:1px solid #d7e9f7;border-radius:10px;font-size:13px;color:#33506e}
+.retailer-line strong{color:#145f94}
+.availability{margin-left:auto;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.availability.in-stock{background:#e7f6ed;color:#21613b;border:1px solid #bce4d0}
+.availability.out-stock{background:#fdf0ec;color:#9c4a2f;border:1px solid #f3d2c4}
+.retailer-banner{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 0;padding:13px 18px;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);font-size:14px;color:#33506e}
+.retailer-banner .availability{margin-left:0}
+.retailer-banner .small-btn{flex:0 0 auto}
+
+/* Chat quick-reply chips */
+#lapwise-chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 2px;background:#f5f8fc}
+.chat-chip{border:1px solid #c9dff2;background:#fff;color:#145f94;border-radius:20px;padding:7px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:none;transition:transform .2s ease,background .2s ease,color .2s ease}
+.chat-chip:hover{background:#1769d2;color:#fff;transform:translateY(-2px)}

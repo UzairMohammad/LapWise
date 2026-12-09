@@ -1,0 +1,35 @@
+Product_ID,Category,Type,Brand,Model,Key_Specs,Price_PKR,Usage,Condition,Retailer,Availability
+TAB001,Tablet,Tablet,Apple,iPad 10th Generation,10.9-inch display · A14 Bionic · 64 GB · Wi-Fi,118000,"Study, Entertainment, Office",New,Apple authorised resellers,Check with store
+TAB002,Tablet,Tablet,Apple,iPad Air M2,11-inch display · Apple M2 · 128 GB · Apple Pencil Pro support,205000,"Drawing, Study, Office",New,Apple authorised resellers,Check with store
+TAB003,Tablet,Tablet,Apple,iPad Pro M4,11-inch OLED · Apple M4 · 256 GB · Apple Pencil Pro support,345000,"Drawing, Office, Entertainment",New,Apple authorised resellers,Check with store
+TAB004,Tablet,Tablet,Samsung,Galaxy Tab S9 FE,10.9-inch 90Hz · 6 GB RAM · 128 GB · S Pen included,112000,"Study, Drawing, Entertainment",New,Samsung official store / Daraz.pk,Check with store
+TAB005,Tablet,Tablet,Samsung,Galaxy Tab S10+,12.4-inch AMOLED 120Hz · 12 GB RAM · 256 GB · S Pen included,285000,"Drawing, Entertainment, Office",New,Samsung official store / Daraz.pk,Check with store
+TAB006,Tablet,Tablet,Samsung,Galaxy Tab A9+,11-inch 90Hz · 8 GB RAM · 128 GB · Wi-Fi,72000,"Study, Entertainment",New,Samsung official store / Daraz.pk,Check with store
+TAB007,Tablet,Tablet,Samsung,Galaxy Tab A9,8.7-inch display · 4 GB RAM · 64 GB · LTE option,42000,"Study, Entertainment",New,Samsung official store / Daraz.pk,Check with store
+TAB008,Tablet,Tablet,Xiaomi,Pad 6,11-inch 144Hz · Snapdragon 870 · 8 GB RAM · 256 GB,98000,"Gaming, Entertainment, Study",New,Xiaomi official store / Daraz.pk,Check with store
+TAB009,Tablet,Tablet,Xiaomi,Redmi Pad SE,11-inch 90Hz · 6 GB RAM · 128 GB,48000,"Study, Entertainment",New,Xiaomi official store / Daraz.pk,Check with store
+TAB010,Tablet,Tablet,Lenovo,Tab M11,11-inch 90Hz · 8 GB RAM · 128 GB · Pen support,58000,"Study, Drawing, Entertainment",New,Lenovo stores / Daraz.pk,Check with store
+TAB011,Tablet,Tablet,Lenovo,Tab P12,12.7-inch 3K display · 8 GB RAM · 256 GB · Pen included,105000,"Study, Drawing, Office",New,Lenovo stores / Daraz.pk,Check with store
+TAB012,Tablet,Tablet,Huawei,MatePad 11.5,11.5-inch 120Hz · 8 GB RAM · 256 GB · M-Pencil support,92000,"Study, Drawing, Office",New,Huawei official store / Daraz.pk,Check with store
+TAB013,Tablet,Tablet,Honor,Pad X9,11.5-inch 120Hz · 4 GB RAM · 128 GB,55000,"Study, Entertainment",New,Honor stores / Daraz.pk,Check with store
+TAB014,Tablet,Tablet,Apple,iPad Mini 7,8.3-inch display · A17 Pro · 128 GB,168000,"Entertainment, Study, Gaming",New,Apple authorised resellers,Check with store
+ACC001,Accessory,Mouse,Logitech,M331 Silent Plus,Wireless · Silent clicks · 24-month battery,4500,"Office, Study",New,Logitech stores / Daraz.pk,Check with store
+ACC002,Accessory,Mouse,Logitech,MX Master 3S,Wireless · Ergonomic · USB-C · Multi-device,28500,"Office, Programming",New,Logitech stores / Daraz.pk,Check with store
+ACC003,Accessory,Mouse,Razer,DeathAdder V3,Wired gaming mouse · 30K DPI optical sensor,16500,Gaming,New,Daraz.pk / computer markets,Check with store
+ACC004,Accessory,Keyboard,Logitech,K380,Bluetooth multi-device keyboard · Compact,11500,"Office, Study",New,Logitech stores / Daraz.pk,Check with store
+ACC005,Accessory,Keyboard,Redragon,K552 Mechanical,Mechanical RGB keyboard · Hot-swappable switches,9500,"Gaming, Programming",New,Daraz.pk / computer markets,Check with store
+ACC006,Accessory,Keyboard,Keychron,K8 Wireless,Wireless mechanical keyboard · Hot-swappable · RGB,24500,"Programming, Office",New,Daraz.pk / computer markets,Check with store
+ACC007,Accessory,Bag,Generic,Laptop Backpack 15.6-inch,Padded laptop compartment · USB charging port · Water resistant,4500,"Study, Office",New,Daraz.pk / computer markets,Check with store
+ACC008,Accessory,Bag,HP,Executive Laptop Bag 15.6-inch,Padded sleeve · Multiple pockets · Shoulder strap,6500,Office,New,HP stores / computer markets,Check with store
+ACC009,Accessory,Cooling Pad,Generic,Laptop Cooling Pad RGB,5 fans · Adjustable height · USB powered,5500,Gaming,New,Daraz.pk / computer markets,Check with store
+ACC010,Accessory,Stand,Generic,Aluminium Laptop Stand,Adjustable angle · Foldable · Aluminium body,3500,"Office, Study",New,Daraz.pk / computer markets,Check with store
+ACC011,Accessory,USB-C Hub,UGREEN,USB-C Hub 6-in-1,HDMI 4K · 2x USB 3.0 · SD/microSD · USB-C PD,8500,"Office, Programming",New,Daraz.pk / computer markets,Check with store
+ACC012,Accessory,Storage,Samsung,T7 Portable SSD 1TB,USB 3.2 Gen 2 · Up to 1050 MB/s · Metal body,32000,"Office, Video Editing",New,Samsung official store / Daraz.pk,Check with store
+ACC013,Accessory,Storage,SanDisk,Extreme Portable SSD 512GB,USB-C · Up to 1050 MB/s · Drop resistant,19500,"Office, Study",New,Daraz.pk / computer markets,Check with store
+ACC014,Accessory,Audio,Sony,WH-CH520 Headphones,Bluetooth · 50-hour battery · Built-in mic,14500,"Entertainment, Study",New,Daraz.pk / computer markets,Check with store
+ACC015,Accessory,Audio,Logitech,H390 USB Headset,USB headset · Noise-cancelling mic · In-line controls,8500,"Office, Study",New,Logitech stores / Daraz.pk,Check with store
+ACC016,Accessory,Webcam,Logitech,C270 HD Webcam,720p HD · Built-in mic · USB plug-and-play,7500,"Office, Study",New,Logitech stores / Daraz.pk,Check with store
+ACC017,Accessory,Webcam,Logitech,Brio 100,1080p Full HD · Auto light correction · Privacy shutter,13500,Office,New,Logitech stores / Daraz.pk,Check with store
+ACC018,Accessory,Charger,UGREEN,65W GaN USB-C Charger,65W fast charging · 2x USB-C + USB-A · GaN technology,9500,"Office, Study",New,Daraz.pk / computer markets,Check with store
+ACC019,Accessory,Monitor,Dell,P2425H 24-inch Monitor,24-inch Full HD IPS · 100Hz · Height adjustable,48500,"Office, Programming",New,Dell stores / computer markets,Check with store
+ACC020,Accessory,Monitor,MSI,G244F 24-inch Gaming Monitor,24-inch Full HD · 170Hz · 1ms response,52000,Gaming,New,MSI stores / computer markets,Check with store
