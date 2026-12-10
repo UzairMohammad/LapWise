@@ -12,6 +12,8 @@ with prices in PKR, retailers and availability) with smart recommendations, a
 specification-based price estimator, side-by-side comparison, market analytics
 and an AI assistant powered by Google Gemini.
 
+**🌐 Live Demo:** [https://uzairmuhammad.pythonanywhere.com](https://uzairmuhammad.pythonanywhere.com)
+
 ## ✨ Features
 
 - **Category selection** — start by choosing Laptops, Tablets or Laptop Accessories
