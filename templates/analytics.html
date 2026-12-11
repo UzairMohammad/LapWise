@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Market Analytics | LapWise</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Market Analytics | LapWise</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><meta name="theme-color" content="#101e32"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png"></head><body>
 <header class="topbar"><a class="brand" href="/">Lap<span>Wise</span></a><nav class="navlinks"><a href="/">Home</a><a href="/explore">Explore</a><a href="/budget-finder">Budget Finder</a><a href="/recommendations">Recommendations</a><a href="/comparison">Compare</a><a href="/price-estimator">Price Estimator</a><a href="/analytics">Analytics</a></nav></header>
 
 <main class="container"><a class="back-link" href="/">← Back to home</a><div class="page-head"><span class="eyebrow">Know the market</span><h1>Laptop Market Analytics</h1><p>A snapshot of the laptop listings and prices in the LapWise dataset.</p></div>
 <div class="stats"><div class="stat"><span>Total laptop records</span><strong>{{ stats.total }}</strong></div><div class="stat"><span>Average price</span><strong>PKR {{ "{:,.0f}".format(stats.average) }}</strong></div><div class="stat"><span>Median price</span><strong>PKR {{ "{:,.0f}".format(stats.median) }}</strong></div><div class="stat"><span>Lowest price</span><strong>PKR {{ "{:,.0f}".format(stats.minimum) }}</strong></div><div class="stat"><span>Highest price</span><strong>PKR {{ "{:,.0f}".format(stats.maximum) }}</strong></div></div>
 <section class="section-block"><h2>Brand-wise market summary</h2><div class="table-wrap"><table><thead><tr><th>Brand</th><th>Number of laptops</th><th>Average price (PKR)</th></tr></thead><tbody>{% for row in brand_stats %}<tr><td>{{ row.Brand }}</td><td>{{ row['count'] }}</td><td>{{ "{:,.0f}".format(row['mean']|float) }}</td></tr>{% else %}<tr><td colspan="3">No brand statistics available.</td></tr>{% endfor %}</tbody></table></div></section>
 <section class="section-block"><h2>RAM capacity and average price</h2><div class="table-wrap"><table><thead><tr><th>RAM (GB)</th><th>Number of laptops</th><th>Average price (PKR)</th></tr></thead><tbody>{% for row in ram_stats %}<tr><td>{{ row.RAM_GB }}</td><td>{{ row['count'] }}</td><td>{{ "{:,.0f}".format(row['mean']|float) }}</td></tr>{% else %}<tr><td colspan="3">No RAM statistics available.</td></tr>{% endfor %}</tbody></table></div></section></main>
-<footer class="footer">LapWise · Intelligent Laptop Price Prediction & Recommendation System</footer>
+<footer class="footer">LapWise · Intelligent Laptop Price Prediction & Recommendation System{% if data_last_updated %} · Data last updated: {{ data_last_updated }}{% endif %} · <a href="/privacy">Privacy Policy</a></footer>
 <div id="lapwise-chat"><button id="lapwise-chat-toggle" aria-label="Open LapWise AI assistant"><svg class="robot-avatar" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
 <line x1="32" y1="6" x2="32" y2="15" stroke="#8be9f5" stroke-width="3" stroke-linecap="round"/>
 <circle class="antenna-dot" cx="32" cy="5" r="4" fill="#b7e45b"/>
@@ -26,4 +26,4 @@
 <script src="{{ url_for('static', filename='chat.js') }}"></script>
 <script src="{{ url_for('static', filename='animations.js') }}"></script>
 
-</body></html>
+<script src="/static/pwa.js"></script></body></html>

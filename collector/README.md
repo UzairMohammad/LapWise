@@ -1,0 +1,149 @@
+# LapWise Data Collector — Roman Urdu Guide
+
+Ye chhota sa program (`update_data.py`) internet se taza laptop listings
+laa kar LapWise ke dataset ko update karta hai, taake website par purani
+prices ki jagah nayi prices dikhen. Website bilkul same rehti hai — sirf
+data badalta hai.
+
+## Data kahan se aata hai?
+
+Sirf do websites se, kyunke in dono ki ijazat (robots.txt / terms) hai:
+
+1. **Mega.pk** — naye laptops (`mega.pk/laptop-price-pakistan/`) aur
+   **used laptops** (`mega.pk/used/laptops/`). Used laptops yahin se
+   aayenge.
+2. **Shophive** — laptops (`shophive.com/laptops-computers/laptops`).
+
+## Tablets aur accessories kahan se aate hain?
+
+Wohi do websites, wohi polite tareeqa:
+
+- **Mega.pk tablets** (`mega.pk/multimediatablets/`, takreeban 56 items) —
+  card par specs ki bullets aur price PKR mein milti hai.
+- **Shophive tablets** (`shophive.com/tablets`, takreeban 133 products) —
+  is category mein tablet accessories (screen protector, pencil nibs
+  waghera) bhi mile hue hain, program unhein naam dekh kar alag kar deta
+  hai, sirf asal tablets rehte hain. Jin cards par price nahi, woh bhi
+  chhor diye jate hain.
+- **Mega.pk accessories** — sirf chuni hui subcategories: mouse (90),
+  keyboard (59), laptop bags/sleeves (70), chargers (19) aur
+  headphone/mic (87). Har subcategory se zyada se zyada 40 items.
+  Note: mouse ke ilawa baaki subcategory URLs pehli asal run par verify
+  karne hain; ghalat URL ho to woh source khaali reh jayega, baaki
+  chalte rahenge.
+- **Shophive accessories** (`laptop-accessories`, 923 products) — saare
+  nahi lete, zyada se zyada 100 items, taake site par bojh na pare aur
+  dataset saaf rahe.
+
+Caps: kul tablets zyada se zyada 200 (`--max-tablets`), kul accessories
+zyada se zyada 250 (`--max-accessories`). COMING SOON aur bina price
+walay items skip ho jate hain.
+
+## Paklap, Galaxy.pk aur Daraz kyun nahi?
+
+- **Paklap aur Galaxy.pk** ke aage Cloudflare ka bot-check laga hai, yani
+  woh khud keh rahe hain ke program se data na lo. Hum woh check bypass
+  nahi karte — ye ghalat bhi hai aur viva mein pakra bhi jayega.
+- **Daraz** ki terms mein saaf likha hai ke automated tareeqe se data
+  lena mana hai. Is liye Daraz se used laptop bhi nahi le sakte, chahe
+  wahan bohat hain. Used laptops Mega.pk se mil jayenge, wohi kaafi hai.
+
+## Program polite (shareef) tareeqe se chalta hai
+
+- Har request ke darmiyan **kam az kam 2 second** ka waqfa hai, is se kam
+  ho hi nahi sakta.
+- Program apna naam (User-Agent) bata kar jata hai, chhupta nahi.
+- Agar koi site 403 ya 429 error de (yani "ruk jao"), to program us site
+  ko wahin chhor deta hai, zor nahi lagata.
+- Pages ki had hai (`--max-pages`), poori website nahi khangalta.
+
+## Khud chalana ho to
+
+Pehle collector ki libraries install karo (website wali
+`requirements.txt` ko haath mat lagao):
+
+```
+pip install -r collector/requirements.txt
+```
+
+Phir project ke main folder se:
+
+```
+# Sirf test — data laa kar dikhayega, kuch save nahi karega
+python collector/update_data.py --dry-run --limit 20
+
+# Asal update — naya data save ho jayega
+python collector/update_data.py
+```
+
+Kaam ke options:
+
+- `--limit 20` — sirf 20 laptops laao (testing ke liye)
+- `--max-pages 3` — har site se zyada se zyada 3 pages
+- `--months 3` — kitne mahino baad dobara update ho (default 3)
+- `--if-due` — agar data abhi naya hai to kuch mat karo, chup chaap band
+  ho jao
+- `--max-tablets 200` / `--max-accessories 250` — tablets/accessories ki had
+- `--skip-products` — sirf laptops update karo, tablets/accessories nahi
+
+## Har 3 mahine baad khud update kaise hoga?
+
+PythonAnywhere ke free account par ek **scheduled task** milta hai jo roz
+chal sakta hai. Us mein ye command laga do:
+
+```
+python3 /home/uzairmuhammad/LapWise/collector/update_data.py --if-due --months 3
+```
+
+Phir hoga ye: task roz chalega, lekin `--if-due` ki wajah se program
+pehle `data_meta.json` mein dekhega ke aakhri update kab hua tha. Agar
+3 mahine nahi hue, to woh foran band ho jayega — koi scraping nahi hogi.
+Jis din 3 mahine pure honge, us din asal collection chalegi aur data
+update ho jayega. Yani scraping zyada se zyada har 3 mahine mein ek dafa.
+
+Ek note: PythonAnywhere free account se bahir ki websites tak access
+limited hota hai. Agar wahan se Mega.pk / Shophive na khulen, to yehi
+program apne computer par chala kar nayi CSV GitHub par daal do, phir
+website par `git pull` + Reload kar do — natija wohi hoga.
+
+## Data kahan save hota hai? Purana data kharab to nahi hoga?
+
+- Naya data `dataset/processed/lapwise_live.csv` mein jata hai, bilkul
+  wohi columns jo purane dataset ke hain.
+- Saath mein `dataset/processed/data_meta.json` banta hai jis mein
+  **last updated ki tareekh**, sources aur counts hote hain. Website par
+  "Data last updated: [tareekh]" yehi file parh kar dikhaya jayega.
+- **Validation:** naya data tabhi save hota hai jab kam az kam **50 sahi
+  laptops** milen jin ki price, RAM aur storage teeno mojood hon. Agar
+  kam milen ya sites band hon, to program error de kar band ho jata hai
+  aur **purana data bilkul mehfooz rehta hai**.
+- Save karne se pehle purani live file ka timestamp wala backup bhi ban
+  jata hai, aur file pehle temporary naam se likh kar phir rename hoti
+  hai — aadhi file kabhi nahi banti.
+- Tablets/accessories ka naya data
+  `dataset/processed/tablets_accessories_live.csv` mein jata hai, bilkul
+  wohi columns jo starter catalogue ke hain. **Validation:** kam az kam
+  **30 sahi items** jin mein **10 tablets** lazmi hon, tabhi save hota
+  hai; warna purana starter catalogue hi chalta rehta hai aur program
+  error de kar band ho jata hai — laptops ka data bhi us run mein save
+  nahi hota, taake aadha update kabhi na ho.
+- `data_meta.json` mein ab laptops ke saath tablets aur accessories ke
+  counts bhi hote hain, aur last updated ki tareekh wohi ek hai.
+
+## Website naye data par kab switch hogi?
+
+App is tarah set hai ke woh pehle live files dekhti hai:
+`lapwise_live.csv` (kam az kam 50 laptops hon to) aur
+`tablets_accessories_live.csv` (kam az kam 30 items hon to). Agar live
+file na ho ya chhoti ho, to purana dataset / starter catalogue hi use
+hota hai. Is tarah ghalat ya aadha data kabhi website par nahi jata,
+aur "Data last updated" wali line `data_meta.json` se aati hai.
+
+## Tests
+
+Parser tests offline chalte hain, koi website nahi khulti:
+
+```
+cd collector
+python -m unittest discover -s tests -v
+```

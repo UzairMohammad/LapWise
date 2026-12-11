@@ -1,0 +1,4 @@
+# Sirf collector ke liye hai. Website ki requirements.txt alag hai,
+# usay mat badlo.
+requests
+beautifulsoup4

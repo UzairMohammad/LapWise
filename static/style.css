@@ -182,3 +182,6 @@ input:focus,select:focus{transform:translateY(-1px)}
 #lapwise-chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 2px;background:#f5f8fc}
 .chat-chip{border:1px solid #c9dff2;background:#fff;color:#145f94;border-radius:20px;padding:7px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:none;transition:transform .2s ease,background .2s ease,color .2s ease}
 .chat-chip:hover{background:#1769d2;color:#fff;transform:translateY(-2px)}
+
+#lapwise-install{position:fixed;left:20px;bottom:24px;z-index:1000;border-radius:30px;background:linear-gradient(135deg,#1769d2,#21b8d5);color:#fff;box-shadow:0 10px 26px rgba(16,43,73,.35)}
+@media(max-width:600px){#lapwise-install{left:14px;bottom:16px;padding:11px 15px;font-size:13px}}

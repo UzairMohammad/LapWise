@@ -1,0 +1,2 @@
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+let lapwiseInstallPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();lapwiseInstallPrompt=e;const b=document.createElement("button");b.id="lapwise-install";b.textContent="⬇ Install LapWise app";b.onclick=async()=>{b.remove();lapwiseInstallPrompt.prompt();await lapwiseInstallPrompt.userChoice;lapwiseInstallPrompt=null};document.body.appendChild(b)});

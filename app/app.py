@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import quote_plus
 import pandas as pd
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, Response, abort, jsonify, render_template, request, send_from_directory
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
@@ -14,6 +14,9 @@ DATASET_DIR = os.path.join(BASE_DIR, "dataset", "processed")
 CLEANED_DATASET_PATH = os.path.join(DATASET_DIR, "lapwise_cleaned.csv")
 ORIGINAL_DATASET_PATH = os.path.join(DATASET_DIR, "lapwise_original.csv")
 PRODUCTS_DATASET_PATH = os.path.join(DATASET_DIR, "tablets_accessories.csv")
+PRODUCTS_LIVE_DATASET_PATH = os.path.join(DATASET_DIR, "tablets_accessories_live.csv")
+LIVE_DATASET_PATH = os.path.join(DATASET_DIR, "lapwise_live.csv")
+DATA_META_PATH = os.path.join(DATASET_DIR, "data_meta.json")
 
 
 def _load_env_file(path):
@@ -37,6 +40,10 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
 
 app = Flask(__name__, template_folder=TEMPLATE_DIR, static_folder=STATIC_DIR)
 
+@app.context_processor
+def inject_data_info():
+    return {"data_last_updated": DATA_LAST_UPDATED}
+
 def load_csv(path):
     if not os.path.exists(path):
         raise FileNotFoundError(f"Dataset file not found: {path}")
@@ -53,11 +60,29 @@ def load_csv(path):
 
 df = load_csv(CLEANED_DATASET_PATH)
 original_df = load_csv(ORIGINAL_DATASET_PATH)
+DATA_LAST_UPDATED = None
+try:
+    if os.path.exists(LIVE_DATASET_PATH):
+        _live_df = load_csv(LIVE_DATASET_PATH)
+        if len(_live_df.dropna(subset=["Price_PKR"])) >= 50:
+            original_df = _live_df
+    if os.path.exists(DATA_META_PATH):
+        with open(DATA_META_PATH, encoding="utf-8") as _meta_file:
+            DATA_LAST_UPDATED = json.load(_meta_file).get("last_updated")
+except Exception:
+    DATA_LAST_UPDATED = DATA_LAST_UPDATED or None
 products_df = (load_csv(PRODUCTS_DATASET_PATH)
                if os.path.exists(PRODUCTS_DATASET_PATH)
                else pd.DataFrame(columns=["Product_ID", "Category", "Type", "Brand",
                                           "Model", "Key_Specs", "Price_PKR",
                                           "Usage", "Condition"]))
+try:
+    if os.path.exists(PRODUCTS_LIVE_DATASET_PATH):
+        _live_products_df = load_csv(PRODUCTS_LIVE_DATASET_PATH)
+        if len(_live_products_df.dropna(subset=["Price_PKR"])) >= 30:
+            products_df = _live_products_df
+except Exception:
+    pass  # starter catalogue stays in use
 if "Price_PKR" in original_df.columns:
     original_df = original_df.dropna(subset=["Price_PKR"]).copy()
 
@@ -119,6 +144,34 @@ def get_dropdown_values(column, limit=100):
     except (TypeError, ValueError):
         values = sorted(values, key=lambda x: str(x).lower())
     return [str(v) for v in values[:limit]]
+
+
+@app.route("/sw.js")
+def service_worker():
+    response = send_from_directory(STATIC_DIR, "sw.js", mimetype="application/javascript")
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+@app.route("/icons/<name>")
+def app_icon(name):
+    try:
+        from icons_data import ICONS
+    except ImportError:
+        from app.icons_data import ICONS
+    data = ICONS.get(name)
+    if not data:
+        abort(404)
+    import base64 as _b64
+    return Response(_b64.b64decode(data), mimetype="image/png")
+
+@app.route("/manifest.webmanifest")
+def web_manifest():
+    return send_from_directory(STATIC_DIR, "manifest.webmanifest", mimetype="application/manifest+json")
+
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
 
 @app.route("/")
 def home():
