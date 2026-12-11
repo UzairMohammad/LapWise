@@ -1,99 +1,383 @@
 Product_ID,Category,Type,Brand,Model,Key_Specs,Price_PKR,Usage,Condition,Retailer,Availability
-ACC-LIVE-001,Accessory,Mouse,Logitech,Mouse Pad New,Logitech Mouse Pad New,249,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-002,Accessory,Mouse,Mouse,Pad Gel H02 with Wrist Support New,Mouse Pad Gel H02 with Wrist Support New,599,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-003,Accessory,Mouse,Ease,EM100 USB Wired Optical Mouse,Ease EM100 USB Wired Optical Mouse,649,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-004,Accessory,Mouse,Coolbell,Flexi Rechargeable Wireless Mouse,Wireless,1499,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-005,Accessory,Mouse,Ease,EGM100 Pro Gaming Mouse,Gaming,1499,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-006,Accessory,Mouse,Rapoo,N500 Silent Optical Wired Mouse,Rapoo N500 Silent Optical Wired Mouse,1699,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-007,Accessory,Mouse,Ease,EM210 USB Mouse Wireless,Wireless,1799,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-008,Accessory,Mouse,Carez,W110 Wired Gaming Mouse with RGB Light,Gaming,1999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-009,Accessory,Mouse,HP,W10 Bluetooth and Wireless Mouse,Wireless,2499,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-010,Accessory,Mouse,Ease,EMB100 USB Bluetooth Wireless Mouse,Wireless,2549,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-011,Accessory,Mouse,Onikuma,CW908 Wired Gaming Mouse,Gaming,2999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-012,Accessory,Mouse,Ease,EGM110 RGB Gaming Mouse,Gaming,2999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-013,Accessory,Mouse,Logitech,M196 Bluetooth Wireless Mouse,Wireless,3499,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-014,Accessory,Mouse,A4Tech,Bloody ES5 Esports RGB Gaming Mouse,Gaming,3499,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-015,Accessory,Mouse,Bloody,MP 80N RGB Gaming Mouse Pad New,Gaming,4299,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-016,Accessory,Mouse,Logitech,M240 Silent Bluetooth Mouse New,Wireless,4499,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-017,Accessory,Mouse,A4Tech,V8M Bloody Ultra Core gaming Mouse,Gaming,4499,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-018,Accessory,Mouse,Logitech,M331 Silent Plus Wireless Mouse Blue New,Wireless,4799,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-019,Accessory,Mouse,A4Tech,Bloody A60 Light Strike Ultra Core Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-020,Accessory,Mouse,A4Tech,Bloody L65 MAX RGB Lightweight Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-021,Accessory,Mouse,A4Tech,J95s Bloody RGB Animation Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-022,Accessory,Mouse,Bloody,V8M Max RGB Optical Gaming Mouse,Gaming,5199,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-023,Accessory,Mouse,Logitec,M350 PEBBLE MOUSE New,LOGITEC M350 PEBBLE MOUSE New,5999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-024,Accessory,Mouse,Bloody,A70 Light Strike Stone Black Gaming Mouse,Gaming,5999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-025,Accessory,Mouse,Bloody,A70 Light Strike Gaming Mouse,Gaming,6199,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-026,Accessory,Mouse,Bloody,W70 MAX RGB Gaming Mouse New,Gaming,6599,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-027,Accessory,Mouse,ASUS,TUF P307 M4 Air Gaming Wired Mouse,Gaming,9999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-028,Accessory,Mouse,ASUS,TUF GAMING P306 M4 Gaming Wireless Mouse,Wireless · Gaming,12499,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-029,Accessory,Mouse,Logitech,M575 ERGO Thumb-Operated Wireless Trackball Mouse,Wireless,12999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-030,Accessory,Mouse,ASUS,ROG P518 STRIX IMPACT III Wired Gaming Mouse,Gaming,12999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-031,Accessory,Mouse,Logitech,M720 Triathlon Multi-Computer Wireless Mouse New,Wireless,13999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-032,Accessory,Mouse,ASUS,ROG P509 KERIS Wired Gaming Mouse,Gaming,13999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-033,Accessory,Mouse,Logitech,LIFT Vertical Ergonomic Wireless Mouse,Wireless,17199,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-034,Accessory,Mouse,ASUS,ROG P514 GLADIUS III Wired Gaming Mouse,Gaming,19999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-035,Accessory,Mouse,Logitech,MX Master 3S Wireless Mouse New,Wireless,28999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-036,Accessory,Mouse,Apple,Magic Mouse Black Multi Touch Surface MMMQ3,Apple Magic Mouse Black Multi Touch Surface MMMQ3,36999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-037,Accessory,Mouse,ASUS,ROG P707 SPATHA X Wireless Gaming Mouse,Wireless · Gaming,37999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-038,Accessory,Mouse,Apple,Magic Mouse 4 USB‑C Black Multi-Touch Surface,Apple Magic Mouse 4 USB‑C Black Multi-Touch Surface,41999,"Office, Study",New,Mega.pk,In Stock
-ACC-LIVE-039,Accessory,Mouse,ASUS,ROG P708 CHAKRAM X Wireless Gaming Mouse,Wireless · Gaming,41999,Gaming,New,Mega.pk,In Stock
-ACC-LIVE-040,Accessory,Mouse,Apple,Magic TrackPad 3 Black,Apple Magic TrackPad 3 Black,43999,"Office, Study",New,Mega.pk,In Stock
-TAB-LIVE-001,Tablet,Tablet,Samsung,Galaxy Tab A11 4GB RAM 64GB Storage Wifi,- Android 15 · - Screen: 8.7 inches · - RAM: 4GB · - Storage: 64GB · - No 4G,49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-002,Tablet,Tablet,Iphone,16 pro max price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-003,Tablet,Tablet,Apple,watch series 10 price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-004,Tablet,Tablet,Apple,watch ultra 2 price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-005,Tablet,Tablet,Ipad,mini 6 price in Pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-006,Tablet,Tablet,,PS5 prices in Pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-007,Tablet,Tablet,Samsung,Galaxy Tab A11 4GB RAM 64GB Storage Wifi,4 GB RAM · Wi-Fi,49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-008,Tablet,Tablet,Kindle,Paperwhite 11th Generation 8GB Black New,- Screen: 6.8 Inch · - RAM: 8GB,51999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-009,Tablet,Tablet,Kindle,Paperwhite 11th Generation 16GB Black New,- Screen: 6.8 Inch · - RAM: 16GB,54999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-010,Tablet,Tablet,Samsung,Galaxy Tab A11 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 8.7 inches · - RAM: 8GB · - Storage: 128GB · - No 4G,61999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-011,Tablet,Tablet,Amazon,Kindle Paperwhite 12th Generation 16GB,Amazon Kindle Paperwhite 12th Generation 16GB,69999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-012,Tablet,Tablet,Redmi,Pad 2 8GB RAM 256GB Storage Wifi,"- Android 15, HyperOS 2 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G",74999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-013,Tablet,Tablet,Samsung,Galaxy Tab A11 Plus 6GB RAM 128GB Storage Wifi,"- Android 16, up to 7 major Android upgrades, One UI 8 · - Screen: 11.0 inches · - RAM: 6GB · - Storage: 128GB · - No 4G",76999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-014,Tablet,Tablet,Redmi,Pad 2 8GB RAM 256GB Storage PTA Approved,"- Android 15, HyperOS 2 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - 4G",79999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-015,Tablet,Tablet,Samsung,Galaxy Tab S10 Lite 6GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 10.9 inches · - RAM: 6GB · - Storage: 128GB · - No 4G,104999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-016,Tablet,Tablet,Xiaomi,Redmi Pad Pro 8GB RAM 256GB Storage Wifi New,"- Android 14, HyperOS · - Screen: 12.1 inches · - RAM: 8GB · - Storage: 256GB · - No 4G",104999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-017,Tablet,Tablet,Samsung,Galaxy Tab S10 Lite 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 10.9 inches · - RAM: 8GB · - Storage: 128GB · - No 4G,111999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-018,Tablet,Tablet,Xiaomi,Redmi Pad 7 8GB RAM 256GB Storage Wifi,"- Android 15, HyperOS 2 · - Screen: 11.2 inches · - RAM: 8GB · - Storage: 256GB · - No 4G",121999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-019,Tablet,Tablet,Samsung,Galaxy Tab S10 FE 8GB RAM 128GB Storage Wifi,"- Android 15, One UI 7 · - Screen: 10.9 inches · - RAM: 8GB · - Storage: 128GB",136999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-020,Tablet,Tablet,Samsung,Galaxy Tab S9 Fe Plus X610 8GB Ram 128GB Storage Wifi New,"- Android 13, upgradable to Android 14, One UI 6 · - Screen: 12.4 inches · - RAM: 8GB · - Storage: 128GB",139999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-021,Tablet,Tablet,Apple,iPad 11 128GB Wifi,- iPadOS 18 · - Screen: 11 Inch · - RAM: 6GB · - Storage: 128GB · - No 4G,141999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-022,Tablet,Tablet,Samsung,Galaxy Tab S9 Fe Plus X610 12GB Ram 256GB Storage Wifi New,"- Android 13, upgradable to Android 14, One UI 6 · - Screen: 12.4 inches · - RAM: 12GB · - Storage: 256GB",144999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-023,Tablet,Tablet,Samsung,Galaxy Tab S10 FE Plus 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 13 Inches · - RAM: 8GB · - Storage: 128GB,154999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-024,Tablet,Tablet,Xiaomi,Redmi Pad 7 Pro 12GB RAM 512GB Storage Wifi,- Xiaomi HyperOS 2 · - Screen: 11.2 inches · - Storage: 512GB · - No 4G,169999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-025,Tablet,Tablet,Samsung,Galaxy Tab S10 FE 12GB RAM 256GB Storage Wifi,"- Android 15, One UI 7 · - Screen: 10.9 inches · - RAM: 12GB · - Storage: 256GB",174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-026,Tablet,Tablet,Apple,iPad 11 256GB Wifi,- iPadOS 18 · - Screen: 11 Inch · - RAM: 6GB · - Storage: 256GB · - No 4G,174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-027,Tablet,Tablet,Apple,iPad Mini 7 New,"- iPadOS 18 · - Screen: 8.3 inches · - RAM: 8GB · - Storage: 128GB, 256GB, 512GB · - No 4G",174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-028,Tablet,Tablet,Apple,iPad Air 11 M3 Chip 128GB Storage Wifi New,- iPadOS 18 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 128GB · - No 4G,204999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-029,Tablet,Tablet,OnePlus,Pad 4 12GB RAM 256GB Storage WiFi,"- Android 16, OxygenOS 16 · - Screen: 13.2 inches · - RAM: 12GB RAM · - Storage: 256GB",214999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-030,Tablet,Tablet,Apple,iPad Mini 7 256GB Storage Wifi New,- iPadOS 18 · - Screen: 8.3 inches · - RAM: 8GB · - Storage: 256GB · - No 4G,219999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-031,Tablet,Tablet,Apple,iPad Air 13 M3 Chip 128GB Storage Wifi New,- iPadOS 18 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 128GB · - No 4G,231999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-032,Tablet,Tablet,Apple,iPad Air 11 M3 Chip 256GB Storage Wifi New,- iPadOS 18 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,239999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-033,Tablet,Tablet,Apple,iPad Air 11 M4 Chip 128GB Storage Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 128GB · - No 4G,239999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-034,Tablet,Tablet,OnePlus,Pad 4 12GB RAM 512GB Storage WiFi,"- Android 16, OxygenOS 16 · - Screen: 13.2 inches · - RAM: 12GB RAM · - Storage: 512GB",254999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-035,Tablet,Tablet,Apple,iPad Air 13 M4 Chip 128GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 128GB · - No 4G,274999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-036,Tablet,Tablet,Remarkable,Paper Pro eBooks Reader 11.8 Inch Color Display with Marker Plus,- Screen: 11.8 Inch · - RAM: 2GB · - Storage: 64GB,279499,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-037,Tablet,Tablet,Apple,iPad Air 13 M3 Chip 256GB New,- iPadOS 18 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,284999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-038,Tablet,Tablet,Apple,Ipad Pro M4 Chip New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 256GB,512GB,1TB,2TB · - No 4G",294999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-039,Tablet,Tablet,Samsung,Galaxy Tab S10 Ultra 12GB RAM 256GB Storage Wifi,- Android14 · - Screen: 14.6 Inches · - Storage: 256GB,294999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-040,Tablet,Tablet,Apple,Ipad Pro 11 M4 Chip 256GB Storage Wifi New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 256GB · - No 4G",294999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-041,Tablet,Tablet,Samsung,Galaxy Tab S10 Ultra 12GB RAM 256GB Storage Wifi With Keyboard,- Android14 · - Screen: 14.6 Inches · - Storage: 256GB,319999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-042,Tablet,Tablet,Samsung,Galaxy Tab S11 Ultra,- Android 16 · - Screen: 14.6 inches · - RAM: 12GB · - Storage: 256GB · - No 4G,329999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-043,Tablet,Tablet,Apple,Ipad Pro 11 M4 Chip 512GB Storage Wifi New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 512GB · - No 4G",334999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-044,Tablet,Tablet,Apple,iPad Pro 11 M5 Chip 256GB Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 256GB,344999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-045,Tablet,Tablet,Microsoft,Surface Pro 11 X Elite OLED Display 16GB RAM 256GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 256GB,354999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-046,Tablet,Tablet,Microsoft,Surface Pro 11 X LCD Display Plus 16GB RAM 256GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 256GB,354999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-047,Tablet,Tablet,Apple,Ipad Pro 13 M4 Chip 512GB Storage Wifi New,"- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB,16GB · - Storage: 512GB · - No 4G",354999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-048,Tablet,Tablet,Apple,Ipad Pro 13 M4 Chip 256GB Storage Wifi New,- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,359999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-049,Tablet,Tablet,Apple,Ipad Pro M4 Chip New,"- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB,16GB · - Storage: 256GB,512GB,1TB,2TB · - No 4G",359999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-050,Tablet,Tablet,Samsung,Galaxy Tab S11 Ultra,- Android 16 · - Screen: 14.6 inches · - RAM: 12GB · - Storage: 256GB · - No 4G,374999,"Study, Entertainment, Office",New,Mega.pk,In Stock
-TAB-LIVE-051,Tablet,Tablet,Microsoft,Surface Pro 11 X Plus LCD Display 16GB RAM 512GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 512GB,379999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-052,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip 256GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 256GB,399999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-053,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 256GB,399999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-054,Tablet,Tablet,Apple,iPad Pro 11 M5 Chip 512GB Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 512GB,404999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-055,Tablet,Tablet,Microsoft,Surface Pro 11 X Elite OLED Display 16GB RAM 512GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 512GB,454999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-056,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip 512GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 512GB,459999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-057,Tablet,Tablet,Surface,Pro 10 Core Ultra 7 16GB RAM 512GB SSD Windows 11,16 GB RAM · 512 GB storage,614999,"Drawing, Study, Office",New,Mega.pk,In Stock
-TAB-LIVE-058,Tablet,Tablet,Surface,Pro 10 Core Ultra 7 16GB RAM 512GB SSD Windows 11,16 GB RAM · 512 GB storage,614999,"Drawing, Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-001,Accessory,Audio,Wiwu,Earbuds EB315 Type C Handfree,Wiwu Earbuds EB315 Type C Handfree,1999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-002,Accessory,Audio,Ease,EHU40 Noise Cancelling Headset,Ease EHU40 Noise Cancelling Headset,3999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-003,Accessory,Audio,Ease,EHU90 Noise Cancelling Headset New,Ease EHU90 Noise Cancelling Headset New,4299,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-004,Accessory,Audio,Bloody,G230 Virtual 7.1 Surround Sound Gaming Headset,Gaming,4499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-005,Accessory,Audio,Bloody,G260 Virtual 7.1 Surround Sound Gaming Headset,Gaming,4999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-006,Accessory,Audio,Bloody,G521 Virtual Surround Sound Gaming Headset,Gaming,5999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-007,Accessory,Audio,Bloody,G521 Virtual Surround Sound Gaming Headset,Gaming,6099,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-008,Accessory,Audio,Ease,EHB80 Wireless Noise Cancelling Headset New,Wireless,6499,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-009,Accessory,Audio,Bloody,G535 Virtual 7.1 Surround Sound Gaming Headset,Gaming,6999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-010,Accessory,Audio,Bloody,G535 Virtual 7.1 Surround Sound Gaming Headset,Gaming,7799,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-011,Accessory,Audio,Bloody,MC750 ANC RGB Gaming Headset,Gaming,9999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-012,Accessory,Audio,Bloody,GR270 Wireless Gaming Headset,Wireless · Gaming,9999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-013,Accessory,Audio,Bloody,MR575 RGB Wireless Gaming Headset,Wireless · Gaming,10499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-014,Accessory,Audio,Bloody,MR710 RGB Black Wireless Gaming Headset,Wireless · Gaming,11999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-015,Accessory,Audio,Bloody,MR710 RGB Grey Wireless Gaming Headset,Wireless · Gaming,11999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-016,Accessory,Audio,Bloody,MR720 RGB Naraka Wireless Gaming Headset New,Wireless · Gaming,11999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-017,Accessory,Audio,Baseus,Bowie H1i Bluetooth Headphone,Wireless,12899,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-018,Accessory,Audio,Jabra,Evolve 20,Jabra Evolve 20,13999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-019,Accessory,Audio,Logitech,G435 LIGHTSPEED Wireless Gaming Headset New,Wireless · Gaming,16999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-020,Accessory,Audio,Logitech,G335 Wired Gaming Headset New,Gaming,17999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-021,Accessory,Audio,Logitech,ZONE 300 Wireless Headset New,Wireless,19999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-022,Accessory,Audio,Sony,Over Head Bluetooth Inzone Gaming Headphones MDRG300/WZ,Wireless · Gaming,21899,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-023,Accessory,Audio,Plantronics,Encore Pro HW510,Plantronics Encore Pro HW510,25999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-024,Accessory,Audio,Logitech,G633s Artemis Spectrum 7.1 Surround Sound Wired Gaming Headset New,Gaming,27999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-025,Accessory,Audio,Logitech,G535 LIGHTSPEED Wireless Gaming Headset New,Wireless · Gaming,29999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-026,Accessory,Audio,Plantronic,Blackwire C510 New,Plantronic Blackwire C510 New,32999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-027,Accessory,Audio,Logitec,G PRO X New,LOGITEC G PRO X New,33499,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-028,Accessory,Audio,Plantronics,Encore Pro HW520,Plantronics Encore Pro HW520,34999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-029,Accessory,Audio,Plantronics,Blackwire C5220 Headset,Plantronics Blackwire C5220 Headset,38999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-030,Accessory,Audio,Sony,Over Head Bluetooth Inzone Gaming Headphones WHG500/BZ,Wireless · Gaming,47999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-031,Accessory,Audio,Sony,Over Head Bluetooth Inzone Gaming Headphones WHG700/WZ,Wireless · Gaming,51999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-032,Accessory,Audio,Logitech,Expansion Mic for Conference Meet Up New,Logitech Expansion Mic for Conference Meet Up New,54999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-033,Accessory,Audio,Sony,Over Head Bluetooth Noise Cancelling Inzone Gaming Headphones WHG900N/WZ,Wireless · Gaming,71999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-034,Accessory,Audio,Beats,Studio Pro Wireless Headphone,Wireless,74999,"Entertainment, Study",New,Mega.pk,In Stock
+ACC-LIVE-035,Accessory,Bag,HP,Top Load 14 Inch Hand Carry,- 14 Inch · - Hand Carry · - Black,2699,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-036,Accessory,Bag,Dell,Backpack 15.6 Inch,- 15.6 Inch · - Bag Pack · - Black reflective printing with bumped up texture,2799,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-037,Accessory,Bag,Wiwu,Minimalist Laptop 14 Inch Sleeve,"- 14 Inch · - Hand Carry · - Black, Grey",2899,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-038,Accessory,Bag,Wiwu,Vivi Laptop Bag 14 Inch,- 14 Inches · - Hand Bag · - Black,3199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-039,Accessory,Bag,HP,Prelude Top Load 15.6 Inch Hand Carry,- 15.6 Inch · - Hand Carry · - Grey,3199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-040,Accessory,Bag,Coloured,Top Load 13.3 Inch Hand Carry,- 13.3 · - Hand Carry · - Silver,3199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-041,Accessory,Bag,Wiwu,Minimalist Laptop 16 Inch Sleeve,"- 16 Inch · - Hand Carry · - Grey, Black",3199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-042,Accessory,Bag,HP,BagPack,- 17.3 inches · - Backpack · - Black,3299,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-043,Accessory,Bag,HP,Classic Briefcase Top Load 15.6 Inch Hand Carry,- 15.6 Inch · - Hand Carry · - Black,3499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-044,Accessory,Bag,Thinkplus,Backpack 15.6 Inch Laptop Bag,- 15.6 Inch · - Backpack · - Black,3999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-045,Accessory,Bag,Cool,Bell Top Load 15.6 Inch Hand Carry,- 15.6 Inch · - Hand Carry · - Black,3999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-046,Accessory,Bag,Wiwu,Pilot 14 Inch Hand Bag,- 14 Inch · - Hand Carry · - Grey,3999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-047,Accessory,Bag,Wiwu,Laptop Pocket Sleeve,"- 13.3 Inch · - Hand Carry · - Black, Grey",4199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-048,Accessory,Bag,Wiwu,SMART STAND SLEEVE,WIWU SMART STAND SLEEVE,4499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-049,Accessory,Bag,Wiwu,Minimalist Pro Laptop Bag,- 14 Inches · - Hand Bag,4499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-050,Accessory,Bag,HP,Gaming Backpack laptop Bag,- Backpack · - Black,4999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-051,Accessory,Bag,Wiwu,Alpha Slim Sleeve 15.6 Inch,"- 15.6 Inch · - Hand Carry · - Grey, Black",4999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-052,Accessory,Bag,Wiwu,Alpha Slim Sleeve 14 Inch,"- 14 Inch · - Hand Carry · - Black, Grey",4999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-053,Accessory,Bag,,1st Player Steampunk MOD Sleeved Extension Kit,1st Player Steampunk MOD Sleeved Extension Kit,4999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-054,Accessory,Bag,Swissewin,Laptop Backpack Black,- 15.6 Inch · - Bag Pack · - Black,5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-055,Accessory,Bag,Swissewin,Laptop Backpack,"- 15.6 Inch · - Bag Pack · - Black, Brown",5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-056,Accessory,Bag,Dell,EcoLoop Pro Backpack,- 15.6 Inches · - BackPack,5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-057,Accessory,Bag,Wiwu,City Commuter 12 Inch Handbag,- 12 Inches · - Hand Bag · - Black,5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-058,Accessory,Bag,Swissewin,Laptop Backpack,"- 15.6 Inch · - Bag Pack · - Black, Brown",5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-059,Accessory,Bag,Dell,Laptop Backpack,- 15.6 Inch · - Bag Pack · - Black,5499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-060,Accessory,Bag,Wiwu,Voyage Laptop 14.2 Inch Sleeve,- 14.2 Inch · - Hand Carry · - Black,5699,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-061,Accessory,Bag,Wiwu,Voyage Laptop 16 Inch Sleeve,- 16 Inch · - Hand Carry · - Black,5999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-062,Accessory,Bag,Wiwu,Pioneer Laptop Hand Bag,- 15.6 Inches · - Hand Bag · - Black,6299,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-063,Accessory,Bag,Wiwu,Alpha Laptop Bag,- 14 Inch · - Hand Carry · - Black,7499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-064,Accessory,Bag,Wiwu,Alpha Double Layer 15.6 Inch Sleeve,"- 15.6 Inch · - Hand Carry · - Black, Grey",7499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-065,Accessory,Bag,Wiwu,Alpha Double Layer 14 Inch Sleeve,"- 14 Inch · - Hand Carry · - Black, Grey",7499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-066,Accessory,Bag,Wiwu,Pilot 15.6 Inch BackPack,"- 15.6 Inch · - BackPack · - Black, Gray",7999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-067,Accessory,Bag,Poso,PS655 17 Inch BackPack,- 17.3 · - BackPack,9999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-068,Accessory,Bag,Coolbell,CB7007 15 Inch BackPack,- 15.6 Inches · - BackPack,10999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-069,Accessory,Bag,Wiwu,Elites BackPack 15 Inch,15-inch display,11499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-070,Accessory,Bag,Aopinyou,Anti Shock Backpack 15.6 Inch,- 15.6 Inches · - BackPack,11999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-071,Accessory,Charger,Onten,5165 Hdmi To Vga Adapter,Onten 5165 Hdmi To Vga Adapter,999,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-072,Accessory,Charger,HP,PA 1650 02 HC 18.5W 3.5A Big Pin Notebook Charger,HP PA 1650 02 HC 18.5W 3.5A Big Pin Notebook Charger,1149,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-073,Accessory,Charger,Lenovo,20V 4.5A Notebook Charger,Lenovo 20V 4.5A Notebook Charger,1199,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-074,Accessory,Charger,HP,PA 1650 32 HE 45W 19V 3.3A Adapter,HP PA 1650 32 HE 45W 19V 3.3A Adapter,1199,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-075,Accessory,Charger,Lenovo,Dany Dc 150 19V 3.42A Lenovo Laptop Charger,Dany Dc 150 19V 3.42A Lenovo Laptop Charger,1299,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-076,Accessory,Charger,Dany,Dc 170 12V 4A Laptop Charger,Dany Dc 170 12V 4A Laptop Charger,1299,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-077,Accessory,Charger,HP,90W 18.5V 4.9A Laptop Charger,HP 90W 18.5V 4.9A Laptop Charger,1299,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-078,Accessory,Charger,HP,70W 18.5V 4.9A Laptop Charger,HP 70W 18.5V 4.9A Laptop Charger,1299,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-079,Accessory,Charger,Dell,Latitude 70W 19.5V 3.42A Laptop Charger,Dell Latitude 70W 19.5V 3.42A Laptop Charger,1299,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-080,Accessory,Charger,Sony,19.5V 4.7A 90W Laptop Charger,Sony 19.5V 4.7A 90W Laptop Charger,1349,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-081,Accessory,Charger,Lenovo,PA 1900 56 LC 90W 20V 4.5A Laptop Charger,Lenovo PA 1900 56 LC 90W 20V 4.5A Laptop Charger,1399,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-082,Accessory,Charger,Lenovo,40Y6759 90W 20V 4.5A Notebook Charger,Lenovo 40Y6759 90W 20V 4.5A Notebook Charger,1399,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-083,Accessory,Charger,Onten,5117 DP To Hdmi Adapter,Onten 5117 DP To Hdmi Adapter,1599,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-084,Accessory,Charger,Acer,Notebook 19W 4.2A Replica Laptop Charger,Acer Notebook 19W 4.2A Replica Laptop Charger,1899,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-085,Accessory,Charger,Onten,5138 VGA To Hdmi Adapter,Onten 5138 VGA To Hdmi Adapter,1999,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-086,Accessory,Charger,Onten,UC102H 4K Type-C to HDMI Adapter – Red,Onten UC102H 4K Type-C to HDMI Adapter – Red,2399,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-087,Accessory,Charger,Onten,USB Type-C to 4K/2K HDMI Adapter OTN-9587S,Onten USB Type-C to 4K/2K HDMI Adapter OTN-9587S,2499,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-088,Accessory,Charger,Onten,UC101 Type-C To Gigabit LAN RJ45 Adapter,Onten UC101 Type-C To Gigabit LAN RJ45 Adapter,2599,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-089,Accessory,Charger,Onten,5165HV Hdmi To Hdmi Vga Aux Adapter,Onten 5165HV Hdmi To Hdmi Vga Aux Adapter,2899,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-090,Accessory,Charger,Gateway,Laptop Charger New,Gateway Laptop Charger New,3499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-091,Accessory,Charger,Fujitsu,Laptop Charger New,Fujitsu Laptop Charger New,3499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-092,Accessory,Charger,Haier,Laptop Adapter New,Haier Laptop Adapter New,3499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-093,Accessory,Charger,Dell,19V 1.58A 30W Adapter,Dell 19V 1.58A 30W Adapter,3499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-094,Accessory,Charger,Ugreen,40964 USB External Stereo Sound Adapter,UGreen 40964 USB External Stereo Sound Adapter,3499,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-095,Accessory,Charger,Tp,Link TG-3468 Gigabit PCI Express Network Adapter,TP Link TG-3468 Gigabit PCI Express Network Adapter,3599,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-096,Accessory,Charger,HP,18.5V / 3.5A Adapter 65W,HP 18.5V / 3.5A Adapter 65W,3699,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-097,Accessory,Charger,Lenovo,ADL45WCD 90W 20V 2.25A Genuine Laptop Charger,Lenovo ADL45WCD 90W 20V 2.25A Genuine Laptop Charger,3899,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-098,Accessory,Charger,MSI,Laptop Charger New,MSI Laptop Charger New,3999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-099,Accessory,Charger,Samsung,Laptop Charger New,Samsung Laptop Charger New,3999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-100,Accessory,Charger,Dell,19.5V 4.62A 90w Adapter,Dell 19.5V 4.62A 90w Adapter,3999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-101,Accessory,Charger,Dell,19.5V 4.62A 90w Adapter,Dell 19.5V 4.62A 90w Adapter,3999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-102,Accessory,Charger,ASUS,19V 4.74A 90W Adapter,Asus 19V 4.74A 90W Adapter,3999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-103,Accessory,Charger,Dell,19.5V / 4.62A Adapter,Dell 19.5V / 4.62A Adapter,4199,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-104,Accessory,Charger,Ugreen,20611 Sata To USB 3.0 Adapter Cable 50CM,UGreen 20611 Sata To USB 3.0 Adapter Cable 50CM,4199,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-105,Accessory,Charger,Onten,5201B USB 3.0 To HDMI + VGA Adapter,Onten 5201B USB 3.0 To HDMI + VGA Adapter,4499,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-106,Accessory,Charger,Dell,Latitude E7250 Laptop Charger,Dell Latitude E7250 Laptop Charger,4549,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-107,Accessory,Charger,Ugreen,40273 USB-C to HDMI Adapter,Ugreen 40273 USB-C to HDMI Adapter,4999,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-108,Accessory,Charger,Moshi,USB 3.0 to Gigabit Ethernet Adapter 99MO023209,Moshi USB 3.0 to Gigabit Ethernet Adapter 99MO023209,6599,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-109,Accessory,Charger,HP,USB-C 65W Laptop Charger,HP USB-C 65W Laptop Charger,7499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-110,Accessory,Charger,Moshi,USB-C to Gigabit Ethernet Adapter 99MO084203,Moshi USB-C to Gigabit Ethernet Adapter 99MO084203,7799,"Study, Office",New,Shophive,In Stock
+ACC-LIVE-111,Accessory,Charger,Dell,19.5V / 6.7A Adapter 130W,Dell 19.5V / 6.7A Adapter 130W,8999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-112,Accessory,Charger,Apple,MAGSAFE 1 POWER ADAPTER 85W New,APPLE MAGSAFE 1 POWER ADAPTER 85W New,15999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-113,Accessory,Charger,Apple,85W MagSafe 2 MD506B/A,Apple 85W MagSafe 2 MD506B/A,17599,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-114,Accessory,Charger,Apple,85W MagSafe 1 MC556 3 Pins New,Apple 85W MagSafe 1 MC556 3 Pins New,17599,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-115,Accessory,Charger,Apple,MAGSAFE 2 POWER ADAPTER 45W 3Pins MD592 New,APPLE MAGSAFE 2 POWER ADAPTER 45W 3Pins MD592 New,17999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-116,Accessory,Charger,Apple,MAGSAFE 2 POWER ADAPTER 60W,APPLE MAGSAFE 2 POWER ADAPTER 60W,18499,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-117,Accessory,Charger,Apple,MAGSAFE 2 POWER ADAPTER 45W 2Pins MD592 New,APPLE MAGSAFE 2 POWER ADAPTER 45W 2Pins MD592 New,19999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-118,Accessory,Charger,Apple,60W MagSafe MD565B/A New,Apple 60W MagSafe MD565B/A New,23000,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-119,Accessory,Charger,Apple,MagSafe Duo Charger New,Apple MagSafe Duo Charger New,38999,"Study, Office",New,Mega.pk,In Stock
+ACC-LIVE-120,Accessory,Keyboard,Ease,EK100 Wired Keyboard,EASE EK100 Wired Keyboard,1999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-121,Accessory,Keyboard,Logitech,K120 USB Keyboard,- No Wireless · - Black · - Numpad,3099,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-122,Accessory,Keyboard,Acer,YKB 913 Wired Gaming Keyboard with RGB Light,- No Wireless · - Black · - Numpad · - Backlit,3499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-123,Accessory,Keyboard,A4Tech,B135N Bloody Neon Illuminated Gaming Keyboard,- No Wireless · - Black · - Numpad · - Backlit,3799,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-124,Accessory,Keyboard,Glorious,Keyboard Cleaning Kit,Glorious Keyboard Cleaning Kit,3799,"Office, Programming",New,Shophive,In Stock
+ACC-LIVE-125,Accessory,Keyboard,A4Tech,FBK30 Wireless Mini Keyboard,- Wireless · - Black · - No Numpad,4999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-126,Accessory,Keyboard,A4Tech,Bloody B310N Neon Gaming Keyboard,- No Wireless · - Black · - Numpad,6199,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-127,Accessory,Keyboard,Logitech,MK235 Wireless Keyboard & Mouse Combo New,- Wireless · - Black · - Numpad,6499,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-128,Accessory,Keyboard,Logitech,MK220 Wireless Keyboard & Mouse Combo New,- Wireless · - Black · - Numpad,6499,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-129,Accessory,Keyboard,Logitech,Mk295 Wireless Keyboard and Mouse Combo New,- Wireless · - Black · - Numpad,7999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-130,Accessory,Keyboard,Wiwu,FMK01 Fold Mini Keyboard Wireless New,- Wireless · - Black · - No Numpad,7999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-131,Accessory,Keyboard,Bloody,B1700 Neon Gaming Keyboard Mouse Mousepad Combo New,- Black · - Numpad · - Backlit,8999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-132,Accessory,Keyboard,Bloody,S510R White Mechanical Switch Gaming Keyboard New,- Mechanical · - White · - Numpad · - Backlit,8999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-133,Accessory,Keyboard,Bloody,S510R Fire Black Mechanical Switch Gaming Keyboard,- Mechanical · - Fire Black · - Numpad · - Backlit,8999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-134,Accessory,Keyboard,Bloody,S510R Mechanical Switch Gaming Keyboard,- Mechanical · - Pudding Black · - Numpad · - Backlit,8999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-135,Accessory,Keyboard,Logitech,K380s Pebble Keys 2 Bluetooth Wireless Keyboard,- Wireless · - Tonal Graphite,9499,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-136,Accessory,Keyboard,Logitech,K380s Pebble Keys 2 Bluetooth Wireless Keyboard,- Wireless · - Tonal Rose,9499,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-137,Accessory,Keyboard,Logitech,K380s Pebble Keys 2 Bluetooth Wireless Keyboard,- Wireless · - Tonal White,9499,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-138,Accessory,Keyboard,Logitech,K480 Wireless Keyboard New,- Wireless · - Black,9999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-139,Accessory,Keyboard,Bloody,S98 RGB Pixels Red Mechanical Gaming Keyboard New,- Mechanical · - Pixels Red · - Numpad · - Backlit,11999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-140,Accessory,Keyboard,Bloody,S87 RGB Neon Light Mechanical Gaming Keyboard New,- Mechanical · - Black · - Backlit,11999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-141,Accessory,Keyboard,Logitech,MK540 Wireless Keyboard & Mouse Combo,- Wireless · - Black · - Numpad,11999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-142,Accessory,Keyboard,Bloody,S98 Naraka RGB Mechanical Gaming Keyboard New,- Mechanical · - Naraka · - Numpad · - Backlit,13999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-143,Accessory,Keyboard,Bloody,S98 RGB Neon Light Mechanical Gaming Keyboard New,- Mechanical · - Black · - Numpad · - Backlit,14999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-144,Accessory,Keyboard,A4Tech,Bloody S98 Naraka Aviator Hot Swappable RGB Mechanical Keyboard,- Mechanical · - Red Switch · - Numpad · - Backlit,14999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-145,Accessory,Keyboard,Bloody,WS98 Dual Core Wireless Mechanical Gaming Keyboard New,- Mechanical · - Wireless · - Naraka · - Numpad · - Backlit,15999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-146,Accessory,Keyboard,Logitech,G813 LIGHTSYNC RGB Mechanical Gaming Keyboard,- Mechanical · - Black · - Numpad,32499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-147,Accessory,Keyboard,Apple,Magic Keyboard 3 MK2A3,- Wireless · - Silver · - No Numpad,34999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-148,Accessory,Keyboard,Logitech,MX Keys Mini Wireless Keyboard,- Wireless · - Graphite,34999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-149,Accessory,Keyboard,Logitech,MX Keys Plus Wireless Keyboard With Palm Rest,- Wireless · - Black,39999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-150,Accessory,Keyboard,Apple,Magic Keyboard 4 MXCL3 Type C,- Wireless · - No Numpad,42999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-151,Accessory,Keyboard,Logitech,MX Keys Keyboard and Mouse Combo,- Wireless · - Black · - Numpad,54999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-152,Accessory,Keyboard,Mx,Keys S keyboard and Mouse Combo,- Wireless · - Numpad · - Backlit,59999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-153,Accessory,Keyboard,Apple,11 Inches Magic Keyboard MXQT2 Black,11-inch display,64999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-154,Accessory,Keyboard,Microsoft,Surface Pro Signature Keyboard With Slim Pen,Microsoft Surface Pro Signature Keyboard With Slim Pen,79999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-155,Accessory,Keyboard,Microsoft,Surface Pro 11 Signature Keyboard with Slim Pen 2 Combo,Microsoft Surface Pro 11 Signature Keyboard with Slim Pen 2 Combo,94999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-156,Accessory,Keyboard,Apple,12.9 Inches Magic Keyboard MXQU2 Black,12.9-inch display,94999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-157,Accessory,Keyboard,Apple,Magic Keyboard For iPad 10th Generation,Apple Magic Keyboard For iPad 10th Generation,104999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-158,Accessory,Keyboard,Apple,13 Inches Magic M4 Keyboard Black,13-inch display,109999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-159,Accessory,Keyboard,Apple,11 Inches Magic M4 Keyboard Black,11-inch display,121999,"Office, Programming",New,Mega.pk,In Stock
+ACC-LIVE-160,Accessory,Mouse,Logitech,Mouse Pad New,Logitech Mouse Pad New,249,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-161,Accessory,Mouse,Mouse,Pad Gel H02 with Wrist Support New,Mouse Pad Gel H02 with Wrist Support New,599,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-162,Accessory,Mouse,Ease,EM100 USB Wired Optical Mouse,Ease EM100 USB Wired Optical Mouse,649,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-163,Accessory,Mouse,Coolbell,Flexi Rechargeable Wireless Mouse,Wireless,1499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-164,Accessory,Mouse,Ease,EGM100 Pro Gaming Mouse,Gaming,1499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-165,Accessory,Mouse,Rapoo,N500 Silent Optical Wired Mouse,Rapoo N500 Silent Optical Wired Mouse,1699,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-166,Accessory,Mouse,Ease,EM210 USB Mouse Wireless,Wireless,1799,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-167,Accessory,Mouse,Carez,W110 Wired Gaming Mouse with RGB Light,Gaming,1999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-168,Accessory,Mouse,HP,W10 Bluetooth and Wireless Mouse,Wireless,2499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-169,Accessory,Mouse,Ease,EMB100 USB Bluetooth Wireless Mouse,Wireless,2549,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-170,Accessory,Mouse,Onikuma,CW908 Wired Gaming Mouse,Gaming,2999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-171,Accessory,Mouse,Ease,EGM110 RGB Gaming Mouse,Gaming,2999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-172,Accessory,Mouse,Logitech,M196 Bluetooth Wireless Mouse,Wireless,3499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-173,Accessory,Mouse,A4Tech,Bloody ES5 Esports RGB Gaming Mouse,Gaming,3499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-174,Accessory,Mouse,Bloody,MP 80N RGB Gaming Mouse Pad New,Gaming,4299,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-175,Accessory,Mouse,Logitech,M240 Silent Bluetooth Mouse New,Wireless,4499,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-176,Accessory,Mouse,A4Tech,V8M Bloody Ultra Core gaming Mouse,Gaming,4499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-177,Accessory,Mouse,Logitech,M331 Silent Plus Wireless Mouse Blue New,Wireless,4799,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-178,Accessory,Mouse,A4Tech,Bloody A60 Light Strike Ultra Core Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-179,Accessory,Mouse,A4Tech,Bloody L65 MAX RGB Lightweight Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-180,Accessory,Mouse,A4Tech,J95s Bloody RGB Animation Gaming Mouse,Gaming,4999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-181,Accessory,Mouse,Bloody,V8M Max RGB Optical Gaming Mouse,Gaming,5199,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-182,Accessory,Mouse,Logitec,M350 PEBBLE MOUSE New,LOGITEC M350 PEBBLE MOUSE New,5999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-183,Accessory,Mouse,Bloody,A70 Light Strike Stone Black Gaming Mouse,Gaming,5999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-184,Accessory,Mouse,Bloody,A70 Light Strike Gaming Mouse,Gaming,6199,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-185,Accessory,Mouse,Bloody,W70 MAX RGB Gaming Mouse New,Gaming,6599,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-186,Accessory,Mouse,ASUS,TUF P307 M4 Air Gaming Wired Mouse,Gaming,9999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-187,Accessory,Mouse,ASUS,TUF GAMING P306 M4 Gaming Wireless Mouse,Wireless · Gaming,12499,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-188,Accessory,Mouse,Logitech,M575 ERGO Thumb-Operated Wireless Trackball Mouse,Wireless,12999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-189,Accessory,Mouse,ASUS,ROG P518 STRIX IMPACT III Wired Gaming Mouse,Gaming,12999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-190,Accessory,Mouse,Logitech,M720 Triathlon Multi-Computer Wireless Mouse New,Wireless,13999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-191,Accessory,Mouse,ASUS,ROG P509 KERIS Wired Gaming Mouse,Gaming,13999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-192,Accessory,Mouse,Logitech,LIFT Vertical Ergonomic Wireless Mouse,Wireless,17199,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-193,Accessory,Mouse,ASUS,ROG P514 GLADIUS III Wired Gaming Mouse,Gaming,19999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-194,Accessory,Mouse,Logitech,MX Master 3S Wireless Mouse New,Wireless,28999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-195,Accessory,Mouse,Apple,Magic Mouse Black Multi Touch Surface MMMQ3,Apple Magic Mouse Black Multi Touch Surface MMMQ3,36999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-196,Accessory,Mouse,ASUS,ROG P707 SPATHA X Wireless Gaming Mouse,Wireless · Gaming,37999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-197,Accessory,Mouse,Apple,Magic Mouse 4 USB‑C Black Multi-Touch Surface,Apple Magic Mouse 4 USB‑C Black Multi-Touch Surface,41999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-198,Accessory,Mouse,ASUS,ROG P708 CHAKRAM X Wireless Gaming Mouse,Wireless · Gaming,41999,Gaming,New,Mega.pk,In Stock
+ACC-LIVE-199,Accessory,Mouse,Apple,Magic TrackPad 3 Black,Apple Magic TrackPad 3 Black,43999,"Office, Study",New,Mega.pk,In Stock
+ACC-LIVE-200,Accessory,Other,Onten,US107 Type-C 3.1 to USB Converter,Onten US107 Type-C 3.1 to USB Converter,899,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-201,Accessory,Other,Usams,US-ZJ054 Laptop & Tablet Holder,Usams US-ZJ054 Laptop & Tablet Holder,1099,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-202,Accessory,Other,Onten,OTN-63001 USB 3.0 to Hard Disk Cable (A to Micro USB 3.0),Onten OTN-63001 USB 3.0 to Hard Disk Cable (A to Micro USB 3.0),1299,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-203,Accessory,Other,Onten,OTN 5138S VGA To HDMI Cable,Onten OTN 5138S VGA To HDMI Cable,1499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-204,Accessory,Other,Onten,5118 Dp TO Vg Converter,Onten 5118 Dp TO Vg Converter,1599,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-205,Accessory,Other,Orico,Hdd Case 2.5 2020 U3 3.0 New Model,Orico Hdd Case 2.5 2020 U3 3.0 New Model,1999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-206,Accessory,Other,Logitech,USB Unifying Receiver,Logitech USB Unifying Receiver,1999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-207,Accessory,Other,Orico,HDD Case Crystal 2.5 2139U3-CR 3.0,Orico HDD Case Crystal 2.5 2139U3-CR 3.0,2099,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-208,Accessory,Other,Targus,USB 3.0 Micro Type-B Cable 1 Meter – White,Targus USB 3.0 Micro Type-B Cable 1 Meter – White,2499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-209,Accessory,Other,Onten,9572 Type C TO HDMI Cable,Onten 9572 Type C TO HDMI Cable,2499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-210,Accessory,Other,Onten,7593 3 In 1 Out HDMI Switcher,Onten 7593 3 In 1 Out HDMI Switcher,2799,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-211,Accessory,Other,Onten,US323 USB Audio Video Capture Card,Onten US323 USB Audio Video Capture Card,3599,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-212,Accessory,Other,Onten,OTN-9572PD USB-C to HDMI / PD Converter Cable,Onten OTN-9572PD USB-C to HDMI / PD Converter Cable,3899,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-213,Accessory,Other,Speed,X 8500 2d Barcode Scanner,Speed X 8500 2d Barcode Scanner,4299,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-214,Accessory,Other,Ugreen,50541 4 in 1 USB 3.0 Card Reader,UGreen 50541 4 in 1 USB 3.0 Card Reader,4399,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-215,Accessory,Other,Onten,5201 USB 3.0 To VGA Converter,Onten 5201 USB 3.0 To VGA Converter,4399,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-216,Accessory,Other,Onten,OTN-5512 XQD / SD Card Reader,Onten OTN-5512 XQD / SD Card Reader,4599,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-217,Accessory,Other,Onten,OTN-5215B card reader,Onten OTN-5215B card reader,4699,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-218,Accessory,Other,Onten,OTN-9189 USB-C to XQD / SD / USB 3.0 Card Reader,Onten OTN-9189 USB-C to XQD / SD / USB 3.0 Card Reader,4799,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-219,Accessory,Other,Targus,Mac file Share Cable,Targus Mac file Share Cable,6699,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-220,Accessory,Other,Razer,PBT Keycap Upgrade Set,Razer PBT Keycap Upgrade Set,7799,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-221,Accessory,Other,ASUS,ROG NVLinK Bridge with Aura Sync RGB,Asus ROG NVLinK Bridge with Aura Sync RGB,7999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-222,Accessory,Other,,D-link DEM-310GT 1-port mini-GBIC LX Singl Fiber Transceiver,D-link DEM-310GT 1-port mini-GBIC LX Singl Fiber Transceiver,8299,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-223,Accessory,Other,Xpg,PRIME VGA ARGB EXTENSION CABLE,XPG PRIME VGA ARGB EXTENSION CABLE,8999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-224,Accessory,Other,Razer,Phantom Keycap Upgrade Set - Black,Razer Phantom Keycap Upgrade Set - Black,9099,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-225,Accessory,Other,Ugreen,20518 USB 3.0 To HDMI / VGA Converter,UGreen 20518 USB 3.0 To HDMI / VGA Converter,9499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-226,Accessory,Other,ASUS,SDRW-08D2S-U LITE 8X USB Compatible For Windows And Mac OS DVD Writer,ASUS SDRW-08D2S-U LITE 8X USB Compatible For Windows And Mac OS DVD Writer,12499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-227,Accessory,Other,ASUS,ROG Herculx Graphics Card Holder,Asus ROG Herculx Graphics Card Holder,16499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-228,Accessory,Other,ASUS,ESD S1C ROG Strix Arion SSD Enclosure,Asus ESD S1C ROG Strix Arion SSD Enclosure,19799,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-229,Accessory,Stand,Ugreen,80348 Adjustable Laptop Desk Stand Silver,UGreen 80348 Adjustable Laptop Desk Stand Silver,3499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-230,Accessory,Stand,Ugreen,20471 Vertical Laptop Stand,Ugreen 20471 Vertical Laptop Stand,4199,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-231,Accessory,Stand,Ugreen,60643 Vertical Dual Slot Laptop Stand For Desk,UGreen 60643 Vertical Dual Slot Laptop Stand For Desk,5999,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-232,Accessory,Stand,Aluminum,GLO54 Foldable Laptop Stand,Aluminum GLO54 Foldable Laptop Stand,6499,"Office, Study",New,Shophive,In Stock
+ACC-LIVE-233,Accessory,Storage,Ugreen,50422 3.5” Sata External Hard Drive Enclosure,UGreen 50422 3.5” Sata External Hard Drive Enclosure,6999,"Office, Study",New,Shophive,In Stock
+TAB-LIVE-001,Tablet,Tablet,Folio,Cover 10.1 For Tab P610/P615,Folio Cover 10.1 For Tab P610/P615,999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-002,Tablet,Tablet,Samsung,"Folio Cover 10.1"" For Samsung Tab T505 / T500",10.1-inch display,1499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-003,Tablet,Tablet,Huion,PN04 Pen Nibs Pack Of 10,Huion PN04 Pen Nibs Pack Of 10,1499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-004,Tablet,Tablet,Apple,"WIWU Pencil One 2 in 1 Passive Stylus For Apple, Android & Microsoft System",Stylus support,2099,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-005,Tablet,Tablet,Wacom,ACK24501Z One Pen Nibs Tips (5 pack),Wacom ACK24501Z One Pen Nibs Tips (5 pack),2899,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-006,Tablet,Tablet,,XP-PEN AC 01 Drawing Glove,XP-PEN AC 01 Drawing Glove,2999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-007,Tablet,Tablet,Samsung,Targus Kickstand Case for Samsung Galaxy Note 8.0 – Black,Targus Kickstand Case for Samsung Galaxy Note 8.0 – Black,3499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-008,Tablet,Tablet,Usams,US-BH642 Smart Keyboard Cover for iPad Winro Series 9.7inches,9.7-inch display,3799,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-009,Tablet,Tablet,Wiwu,2 IN 1 Magnetic Case For iPad 10.2''/10.5'',WIWU 2 IN 1 Magnetic Case For iPad 10.2''/10.5'',3799,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-010,Tablet,Tablet,Targus,Adjustable Stand for Tablets,Targus Adjustable Stand for Tablets,3899,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-011,Tablet,Tablet,Wacom,"Standard Black Nibs, 5 Pack ACK-20001","Wacom Standard Black Nibs, 5 Pack ACK-20001",3999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-012,Tablet,Tablet,Targus,2 in 1 Executive Stylus & Pen for Ipad,Stylus support,4799,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-013,Tablet,Tablet,Wiwu,Waltz Rotative iPad Case 10.2''/10.5'',WIWU Waltz Rotative iPad Case 10.2''/10.5'',5299,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-014,Tablet,Tablet,Targus,3 In 1 Stylus For Capacitative Devices,Stylus support,5399,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-015,Tablet,Tablet,,XP-Pen Drawing Pen SPE48 Battery Free Stylus For Star G960,Stylus support,5399,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-016,Tablet,Tablet,Wiwu,Mecha Protective Case For iPad 10.2''/10.5'',WIWU Mecha Protective Case For iPad 10.2''/10.5'',5699,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-017,Tablet,Tablet,Wiwu,Mecha Protective Case For iPad 10.9''/11'',WIWU Mecha Protective Case For iPad 10.9''/11'',5699,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-018,Tablet,Tablet,,XP-PEN AC48 Tablet Protective Case For Artist 12 & Artist 12 Pro & Artist 12 (2ND Gen)/ Deco 01/02/03 & Deco Pro S,XP-PEN AC48 Tablet Protective Case For Artist 12 & Artist 12 Pro & Artist 12 (2ND Gen)/ Deco 01/02/03 & Deco Pro S,7499,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-019,Tablet,Tablet,Samsung,WiWU S Pen For Samsung Z,Stylus support,8899,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-020,Tablet,Tablet,,XP-Pen Deco Fun XS Graphic Tablet,XP-Pen Deco Fun XS Graphic Tablet,9499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-021,Tablet,Tablet,,"XP-PEN P05 Battery Free Stylus For Star G640S, Deco 03, Artist 13.3V2, Artist 15.6,Deco 01 V2, Star 06C",Stylus support,9899,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-022,Tablet,Tablet,Penpower,ColorPen,PenPower ColorPen,9999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-023,Tablet,Tablet,,XP-Pen Deco 640 Drawing Tablet,XP-Pen Deco 640 Drawing Tablet,9999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-024,Tablet,Tablet,Wacom,ACK44506Z X-Shape Cable For Wacom One DTC133 Graphic Tablet,Wacom ACK44506Z X-Shape Cable For Wacom One DTC133 Graphic Tablet,11399,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-025,Tablet,Tablet,,XP-Pen Deco Fun S 6.3″ X 4″ Graphic Tablet Classic Black,XP-Pen Deco Fun S 6.3″ X 4″ Graphic Tablet Classic Black,11499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-026,Tablet,Tablet,,XP-Pen Star G640 Graphics Tablet,XP-Pen Star G640 Graphics Tablet,13499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-027,Tablet,Tablet,Wacom,Pen 2K LP-190K,Wacom Pen 2K LP-190K,13499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-028,Tablet,Tablet,,XP-Pen Deco Fun L Graphic Tablet – Classic Black,XP-Pen Deco Fun L Graphic Tablet – Classic Black,17999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-029,Tablet,Tablet,,XP-Pen Star G960S Plus 9″ X 6″ Graphic Tablet,XP-Pen Star G960S Plus 9″ X 6″ Graphic Tablet,17999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-030,Tablet,Tablet,Wacom,4K Pen for Intuos Tablet Black LP-1100K,Wacom 4K Pen for Intuos Tablet Black LP-1100K,17999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-031,Tablet,Tablet,Huion,Inspiroy Frego Small (L310) Wireless Pen Display Graphic Tablet,Stylus support · Wireless,17999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-032,Tablet,Tablet,Wacom,One-by-wacom Small-CTL-472,Wacom One-by-wacom Small-CTL-472,18499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-033,Tablet,Tablet,,XP-PEN Star 03 V2 Graphics Drawing Tablet,XP-PEN Star 03 V2 Graphics Drawing Tablet,18499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-034,Tablet,Tablet,Penpower,Tooya Fun Plus 8 x 6 Graphic Tablet,PenPower Tooya Fun Plus 8 x 6 Graphic Tablet,22999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-035,Tablet,Tablet,Xp,Pen Deco 01 V3 10″ x 6.25″ Graphic Tablet,XP Pen Deco 01 V3 10″ x 6.25″ Graphic Tablet,22999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-036,Tablet,Tablet,Wiwu,Combo Keyboard For Ipad,WIWU Combo Keyboard For Ipad,23099,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-037,Tablet,Tablet,Micropack,MTK-01 Pro Bluetooth Tablet Keyboard With Touchpad And Detachable Case For iPad,Wireless,24999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-038,Tablet,Tablet,Xiaomi,Focus Pen Pro,Stylus support,24999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-039,Tablet,Tablet,Huion,HS611 10'' Graphics Drawing Tablet,Huion HS611 10'' Graphics Drawing Tablet,25499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-040,Tablet,Tablet,,XP-PEN Deco LW 10″ X 6″ Bluetooth Graphic Pen Tablet,Wireless,26999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-041,Tablet,Tablet,Huion,Inspiroy Frego M L610 Wireless Graphics Tablet,Wireless,28999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-042,Tablet,Tablet,Microsoft,Surface Pen Poppy Red,Microsoft Surface Pen Poppy Red,29999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-043,Tablet,Tablet,Microsoft,Surface Pen Ice Black,Microsoft Surface Pen Ice Black,29999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-044,Tablet,Tablet,Microsoft,Surface Pen Grey,Microsoft Surface Pen Grey,29999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-045,Tablet,Tablet,,XP-Pen Deco 03 Graphic Tablet,XP-Pen Deco 03 Graphic Tablet,29999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-046,Tablet,Tablet,Microsoft,Surface Pen Blue,Microsoft Surface Pen Blue,29999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-047,Tablet,Tablet,,XP-PEN Deco Pro MW Bluetooth Graphic Tablet,Wireless,31999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-048,Tablet,Tablet,,XP-Pen Deco Pro Small Graphic Tablet,XP-Pen Deco Pro Small Graphic Tablet,32999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-049,Tablet,Tablet,Wacom,One-by-wacom Medium-CTL-672,Wacom One-by-wacom Medium-CTL-672,34999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-050,Tablet,Tablet,Microsoft,Surface Go Signature Type Cover Burgundy,Microsoft Surface Go Signature Type Cover Burgundy,34999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-051,Tablet,Tablet,Microsoft,Surface Go Signature Type Cover Platinum,Microsoft Surface Go Signature Type Cover Platinum,34999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-052,Tablet,Tablet,,Xp-Pen Deco Pro Medium Graphic Tablet,Xp-Pen Deco Pro Medium Graphic Tablet,34999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-053,Tablet,Tablet,Wacom,Pro Pen 2 with Pen Case-KP504E,Wacom Pro Pen 2 with Pen Case-KP504E,35499,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-054,Tablet,Tablet,Wacom,CTL-4100K-N Intuos Small Graphic Tablet Black,WACOM CTL-4100K-N Intuos Small Graphic Tablet Black,41499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-055,Tablet,Tablet,Lenovo,Tab M8 Gen 4 2GB 32GB,Lenovo Tab M8 Gen 4 2GB 32GB,43999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-056,Tablet,Tablet,Xiaomi,"Redmi Pad Se 8.7"" 6GB 128GB Wifi (2024)",8.7-inch display · 128 GB storage · Wi-Fi,43999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-057,Tablet,Tablet,Wacom,"Intuos Bluetooth Creative Pen Tablet (Small, Black) CTL-4100WLK-N",Wireless,44499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-058,Tablet,Tablet,Amazon,"Fire HD 8 8"" 12Th Gen 3GB 32GB Tablet (2024)",8-inch display,44999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-059,Tablet,Tablet,Wacom,CTC-4110WLW1B One Small Bluetooth Graphics Drawing Tablet,Wireless,46499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-060,Tablet,Tablet,Samsung,"Galaxy Tab A11 8.7"" 4GB 64GB WiFi SM-X133",8.7-inch display · Wi-Fi,46999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-061,Tablet,Tablet,Amazon,Kindle 11Th Gen 16GB Lightest and Most Compact (2024),Amazon Kindle 11Th Gen 16GB Lightest and Most Compact (2024),47999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-062,Tablet,Tablet,Samsung,Galaxy Tab A11 4GB RAM 64GB Storage Wifi,- Android 15 · - Screen: 8.7 inches · - RAM: 4GB · - Storage: 64GB · - No 4G,49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-063,Tablet,Tablet,Iphone,16 pro max price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-064,Tablet,Tablet,Apple,watch series 10 price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-065,Tablet,Tablet,Apple,watch ultra 2 price in pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-066,Tablet,Tablet,Ipad,mini 6 price in Pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-067,Tablet,Tablet,,PS5 prices in Pakistan,"Tablets · Price · Price 20,000 to 60,000 (3) · Price 60,000 to 80,000 (5) · Price 100,001 to 150,000 (8)",49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-068,Tablet,Tablet,Samsung,Galaxy Tab A11 4GB RAM 64GB Storage Wifi,4 GB RAM · Wi-Fi,49999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-069,Tablet,Tablet,Kindle,Paperwhite 11th Generation 8GB Black New,- Screen: 6.8 Inch · - RAM: 8GB,51999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-070,Tablet,Tablet,Kindle,Paperwhite 11th Generation 16GB Black New,- Screen: 6.8 Inch · - RAM: 16GB,54999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-071,Tablet,Tablet,,XP-PEN Deco Pro LW GEN2 Graphic Drawing Tablet with K05,XP-PEN Deco Pro LW GEN2 Graphic Drawing Tablet with K05,56999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-072,Tablet,Tablet,,XP-Pen Deco Pro LW Gen 2 Graphic Drawing Tablet,XP-Pen Deco Pro LW Gen 2 Graphic Drawing Tablet,56999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-073,Tablet,Tablet,Microsoft,Surface Pro 8/X Signature Keyboard,Microsoft Surface Pro 8/X Signature Keyboard,59999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-074,Tablet,Tablet,Sego,Mate 10 Tab 8GB 128GB,128 GB storage,60999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-075,Tablet,Tablet,Samsung,Galaxy Tab A11 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 8.7 inches · - RAM: 8GB · - Storage: 128GB · - No 4G,61999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-076,Tablet,Tablet,Samsung,"Galaxy Tab A11 8.7"" 8GB 128GB Wifi",8.7-inch display · 128 GB storage · Wi-Fi,63999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-077,Tablet,Tablet,Amazon,"Fire HD 8 Kids Pro Tablet Bright 8"" HD Screen (2024)",8-inch display,64999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-078,Tablet,Tablet,Wacom,"Bamboo Folio Large, A4 CDS-810G","Wacom Bamboo Folio Large, A4 CDS-810G",64999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-079,Tablet,Tablet,,XP-Pen Artist 10 Drawing Display 2ND Gen Graphic Tablet – Black,XP-Pen Artist 10 Drawing Display 2ND Gen Graphic Tablet – Black,65999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-080,Tablet,Tablet,Wacom,"Intuos Bluetooth Creative Pen Tablet CTL-6100WLK (Medium, Black)",Wireless,66499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-081,Tablet,Tablet,Wacom,PTH-460-KOB Intous Pro Small Graphics Pen Tablet,Stylus support,69499,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-082,Tablet,Tablet,Amazon,Kindle Paperwhite 12th Generation 16GB,Amazon Kindle Paperwhite 12th Generation 16GB,69999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-083,Tablet,Tablet,Amazon,Kindle Paperwhite 12th Gen 7'' 16GB Fastest Kindle Ever (2024),Amazon Kindle Paperwhite 12th Gen 7'' 16GB Fastest Kindle Ever (2024),69999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-084,Tablet,Tablet,Wacom,CTC-6110WLW1B One Pen Medium Tablet,Wacom CTC-6110WLW1B One Pen Medium Tablet,70499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-085,Tablet,Tablet,Amazon,"Kindle Paperwhite Signature Edition 7"" 12th Gen 32GB Fastest Kindle with Auto Adjusting Front Light (2024)",7-inch display,73999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-086,Tablet,Tablet,Redmi,Pad 2 8GB RAM 256GB Storage Wifi,"- Android 15, HyperOS 2 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G",74999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-087,Tablet,Tablet,Wacom,Intuos Medium-CTL-6100WL,Wacom Intuos Medium-CTL-6100WL,75499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-088,Tablet,Tablet,Samsung,Galaxy Tab A11 Plus 6GB RAM 128GB Storage Wifi,"- Android 16, up to 7 major Android upgrades, One UI 8 · - Screen: 11.0 inches · - RAM: 6GB · - Storage: 128GB · - No 4G",76999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-089,Tablet,Tablet,Lenovo,Tab M10 HD (2nd Gen) 4GB 64GB,Lenovo Tab M10 HD (2nd Gen) 4GB 64GB,76999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-090,Tablet,Tablet,Redmi,Pad 2 8GB RAM 256GB Storage PTA Approved,"- Android 15, HyperOS 2 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - 4G",79999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-091,Tablet,Tablet,Xiaomi,Redmi Pad 2 8GB 256GB SSD - Wifi,256 GB storage · Wi-Fi,79999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-092,Tablet,Tablet,Samsung,"Galaxy Tab A11 Plus 11"" 6GB 128GB WiFi",11-inch display · 128 GB storage · Wi-Fi,83999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-093,Tablet,Tablet,Amazon,"Fire Max 11 13Th Gen 11"" 4GB 64GB Tablet",11-inch display,93999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-094,Tablet,Tablet,Xiaomi,Poco Pad 8GB 256GB Wifi (2024),256 GB storage · Wi-Fi,94999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-095,Tablet,Tablet,Huion,Kamvas 13 Gen 3 GS-1333 13.3'' Drawing Graphics Tablet,Huion Kamvas 13 Gen 3 GS-1333 13.3'' Drawing Graphics Tablet,96499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-096,Tablet,Tablet,Samsung,Galaxy Tab S10 Lite 6GB 128GB WiFi (SM-x400),128 GB storage · Wi-Fi,98499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-097,Tablet,Tablet,Wacom,PTK-470-KOB Intuos Pro Small Graphic Tablet,Wacom PTK-470-KOB Intuos Pro Small Graphic Tablet,103999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-098,Tablet,Tablet,Samsung,Galaxy Tab S10 Lite 6GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 10.9 inches · - RAM: 6GB · - Storage: 128GB · - No 4G,104999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-099,Tablet,Tablet,Xiaomi,Redmi Pad Pro 8GB RAM 256GB Storage Wifi New,"- Android 14, HyperOS · - Screen: 12.1 inches · - RAM: 8GB · - Storage: 256GB · - No 4G",104999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-100,Tablet,Tablet,Xiaomi,Redmi Pad Pro 8GB 256GB Wifi,256 GB storage · Wi-Fi,109999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-101,Tablet,Tablet,Samsung,Galaxy Tab S10 Lite 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 10.9 inches · - RAM: 8GB · - Storage: 128GB · - No 4G,111999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-102,Tablet,Tablet,Wacom,Intuos Pro Medium -PTH-660-N,Wacom Intuos Pro Medium -PTH-660-N,111999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-103,Tablet,Tablet,Xiaomi,Pad 7 8GB 256GB,256 GB storage,119999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-104,Tablet,Tablet,,XP-PEN Artist 16 GEN 2 Graphics Display Tablet Monitor,XP-PEN Artist 16 GEN 2 Graphics Display Tablet Monitor,120999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-105,Tablet,Tablet,Xiaomi,Redmi Pad 7 8GB RAM 256GB Storage Wifi,"- Android 15, HyperOS 2 · - Screen: 11.2 inches · - RAM: 8GB · - Storage: 256GB · - No 4G",121999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-106,Tablet,Tablet,Wacom,One 12 DTC121WOC 11.6'' Creative Pen Display,Wacom One 12 DTC121WOC 11.6'' Creative Pen Display,128499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-107,Tablet,Tablet,Wacom,One DTC-133 13.3'' Creative Pen Display,Wacom One DTC-133 13.3'' Creative Pen Display,128499,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-108,Tablet,Tablet,Samsung,Galaxy Tab S10 FE 8GB 128GB Wi-Fi,128 GB storage · Wi-Fi,129999,"Study, Entertainment, Office",New,Shophive,In Stock
+TAB-LIVE-109,Tablet,Tablet,Samsung,Galaxy Tab S10 FE 8GB RAM 128GB Storage Wifi,"- Android 15, One UI 7 · - Screen: 10.9 inches · - RAM: 8GB · - Storage: 128GB",136999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-110,Tablet,Tablet,Samsung,Galaxy Tab S9 Fe Plus X610 8GB Ram 128GB Storage Wifi New,"- Android 13, upgradable to Android 14, One UI 6 · - Screen: 12.4 inches · - RAM: 8GB · - Storage: 128GB",139999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-111,Tablet,Tablet,,"XP-Pen Artist Pro 14 Gen 2 14"" Drawing Tablet",14-inch display,139999,"Drawing, Study, Office",New,Shophive,In Stock
+TAB-LIVE-112,Tablet,Tablet,Apple,iPad 11 128GB Wifi,- iPadOS 18 · - Screen: 11 Inch · - RAM: 6GB · - Storage: 128GB · - No 4G,141999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-113,Tablet,Tablet,Samsung,Galaxy Tab S9 Fe Plus X610 12GB Ram 256GB Storage Wifi New,"- Android 13, upgradable to Android 14, One UI 6 · - Screen: 12.4 inches · - RAM: 12GB · - Storage: 256GB",144999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-114,Tablet,Tablet,Samsung,Galaxy Tab S10 FE Plus 8GB RAM 128GB Storage Wifi,- Android 15 · - Screen: 13 Inches · - RAM: 8GB · - Storage: 128GB,154999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-115,Tablet,Tablet,Xiaomi,Redmi Pad 7 Pro 12GB RAM 512GB Storage Wifi,- Xiaomi HyperOS 2 · - Screen: 11.2 inches · - Storage: 512GB · - No 4G,169999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-116,Tablet,Tablet,Samsung,Galaxy Tab S10 FE 12GB RAM 256GB Storage Wifi,"- Android 15, One UI 7 · - Screen: 10.9 inches · - RAM: 12GB · - Storage: 256GB",174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-117,Tablet,Tablet,Apple,iPad 11 256GB Wifi,- iPadOS 18 · - Screen: 11 Inch · - RAM: 6GB · - Storage: 256GB · - No 4G,174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-118,Tablet,Tablet,Apple,iPad Mini 7 New,"- iPadOS 18 · - Screen: 8.3 inches · - RAM: 8GB · - Storage: 128GB, 256GB, 512GB · - No 4G",174999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-119,Tablet,Tablet,Apple,iPad Air 11 M3 Chip 128GB Storage Wifi New,- iPadOS 18 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 128GB · - No 4G,204999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-120,Tablet,Tablet,OnePlus,Pad 4 12GB RAM 256GB Storage WiFi,"- Android 16, OxygenOS 16 · - Screen: 13.2 inches · - RAM: 12GB RAM · - Storage: 256GB",214999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-121,Tablet,Tablet,Apple,iPad Mini 7 256GB Storage Wifi New,- iPadOS 18 · - Screen: 8.3 inches · - RAM: 8GB · - Storage: 256GB · - No 4G,219999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-122,Tablet,Tablet,Apple,iPad Air 13 M3 Chip 128GB Storage Wifi New,- iPadOS 18 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 128GB · - No 4G,231999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-123,Tablet,Tablet,Apple,iPad Air 11 M3 Chip 256GB Storage Wifi New,- iPadOS 18 · - Screen: 11 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,239999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-124,Tablet,Tablet,Apple,iPad Air 11 M4 Chip 128GB Storage Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 128GB · - No 4G,239999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-125,Tablet,Tablet,OnePlus,Pad 4 12GB RAM 512GB Storage WiFi,"- Android 16, OxygenOS 16 · - Screen: 13.2 inches · - RAM: 12GB RAM · - Storage: 512GB",254999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-126,Tablet,Tablet,Apple,iPad Air 13 M4 Chip 128GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 128GB · - No 4G,274999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-127,Tablet,Tablet,Remarkable,Paper Pro eBooks Reader 11.8 Inch Color Display with Marker Plus,- Screen: 11.8 Inch · - RAM: 2GB · - Storage: 64GB,279499,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-128,Tablet,Tablet,Apple,iPad Air 13 M3 Chip 256GB New,- iPadOS 18 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,284999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-129,Tablet,Tablet,Apple,Ipad Pro M4 Chip New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 256GB,512GB,1TB,2TB · - No 4G",294999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-130,Tablet,Tablet,Samsung,Galaxy Tab S10 Ultra 12GB RAM 256GB Storage Wifi,- Android14 · - Screen: 14.6 Inches · - Storage: 256GB,294999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-131,Tablet,Tablet,Apple,Ipad Pro 11 M4 Chip 256GB Storage Wifi New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 256GB · - No 4G",294999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-132,Tablet,Tablet,Samsung,Galaxy Tab S10 Ultra 12GB RAM 256GB Storage Wifi With Keyboard,- Android14 · - Screen: 14.6 Inches · - Storage: 256GB,319999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-133,Tablet,Tablet,Samsung,Galaxy Tab S11 Ultra,- Android 16 · - Screen: 14.6 inches · - RAM: 12GB · - Storage: 256GB · - No 4G,329999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-134,Tablet,Tablet,Apple,Ipad Pro 11 M4 Chip 512GB Storage Wifi New,"- iPad OS 17 · - Screen: 11 Inch · - RAM: 8GB,16GB · - Storage: 512GB · - No 4G",334999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-135,Tablet,Tablet,Apple,iPad Pro 11 M5 Chip 256GB Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 256GB,344999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-136,Tablet,Tablet,Microsoft,Surface Pro 11 X Elite OLED Display 16GB RAM 256GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 256GB,354999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-137,Tablet,Tablet,Microsoft,Surface Pro 11 X LCD Display Plus 16GB RAM 256GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 256GB,354999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-138,Tablet,Tablet,Apple,Ipad Pro 13 M4 Chip 512GB Storage Wifi New,"- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB,16GB · - Storage: 512GB · - No 4G",354999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-139,Tablet,Tablet,Apple,Ipad Pro 13 M4 Chip 256GB Storage Wifi New,- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB · - Storage: 256GB · - No 4G,359999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-140,Tablet,Tablet,Apple,Ipad Pro M4 Chip New,"- iPad OS 17 · - Screen: 13 Inch · - RAM: 8GB,16GB · - Storage: 256GB,512GB,1TB,2TB · - No 4G",359999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-141,Tablet,Tablet,Samsung,Galaxy Tab S11 Ultra,- Android 16 · - Screen: 14.6 inches · - RAM: 12GB · - Storage: 256GB · - No 4G,374999,"Study, Entertainment, Office",New,Mega.pk,In Stock
+TAB-LIVE-142,Tablet,Tablet,Microsoft,Surface Pro 11 X Plus LCD Display 16GB RAM 512GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 512GB,379999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-143,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip 256GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 256GB,399999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-144,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 256GB,399999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-145,Tablet,Tablet,Apple,iPad Pro 11 M5 Chip 512GB Wifi,- iPadOS 26 · - Screen: 11 Inch · - RAM: 12GB · - Storage: 512GB,404999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-146,Tablet,Tablet,Microsoft,Surface Pro 11 X Elite OLED Display 16GB RAM 512GB SSD Windows 11,- Windows 11 · - Screen: 13 Inch · - RAM: 16GB · - Storage: 512GB,454999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-147,Tablet,Tablet,Apple,iPad Pro 13 M5 Chip 512GB Storage Wifi,- iPadOS 26 · - Screen: 13 Inch · - RAM: 12GB · - Storage: 512GB,459999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-148,Tablet,Tablet,Surface,Pro 10 Core Ultra 7 16GB RAM 512GB SSD Windows 11,16 GB RAM · 512 GB storage,614999,"Drawing, Study, Office",New,Mega.pk,In Stock
+TAB-LIVE-149,Tablet,Tablet,Surface,Pro 10 Core Ultra 7 16GB RAM 512GB SSD Windows 11,16 GB RAM · 512 GB storage,614999,"Drawing, Study, Office",New,Mega.pk,In Stock

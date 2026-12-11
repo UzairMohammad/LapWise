@@ -2,29 +2,27 @@
   "last_updated": "2026-12-11",
   "sources": [
     "Mega.pk (new)",
-    "Mega.pk (used)",
     "Shophive"
   ],
   "counts": {
     "Mega.pk (new)": 181,
-    "Mega.pk (used)": 0,
-    "Shophive": 0,
-    "total": 170,
-    "laptops_total": 170,
-    "tablets": 58,
-    "accessories": 40,
-    "products_total": 98,
+    "Shophive": 160,
+    "total": 327,
+    "laptops_total": 327,
+    "tablets": 149,
+    "accessories": 233,
+    "products_total": 382,
     "product_sources": {
       "Mega.pk tablets": 109,
-      "Shophive tablets": 0,
+      "Shophive tablets": 91,
       "Mega.pk mouse": 40,
-      "Mega.pk keyboard": 0,
-      "Mega.pk laptop bags": 0,
-      "Mega.pk chargers": 0,
-      "Mega.pk headphone/mic": 0,
-      "Shophive accessories": 0
+      "Mega.pk keyboard": 40,
+      "Mega.pk laptop bags": 40,
+      "Mega.pk chargers": 40,
+      "Mega.pk headphone/mic": 40,
+      "Shophive accessories": 50
     }
   },
-  "collector_version": "0.2.0",
+  "collector_version": "0.2.1",
   "note": "Live listings collected politely from Mega.pk and Shophive; the app should only switch to this data after validation."
 }
