@@ -34,9 +34,10 @@
 </div>
 {% endif %}
 
+{% if message %}<div class="notice">{{ message }}</div>{% endif %}
 <form method="GET" class="panel">
   <div class="form-grid">
-    <div class="field"><label>Maximum Budget (PKR)</label><input type="number" min="1" name="budget" value="{{ selected.budget }}" placeholder="Example: 100000"></div>
+    <div class="field"><label>Maximum Budget (PKR)</label><input type="text" inputmode="text" name="budget" value="{{ selected.budget }}" placeholder="e.g. 50000 or 50k or 1.5 lakh"></div>
     {% if types %}
     <div class="field"><label>Type</label><select name="type"><option value="">All types</option>{% for type in types %}<option value="{{ type }}" {% if selected.type == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></div>
     <div class="field"><label>Use</label><select name="usage"><option value="">Any use</option>{% for usage in ['Study','Drawing','Gaming','Office','Entertainment','Programming'] %}<option value="{{ usage }}" {% if selected.usage == usage %}selected{% endif %}>{{ usage }}</option>{% endfor %}</select></div>
@@ -57,7 +58,7 @@
   <article class="laptop-card">
     <div class="card-top" aria-hidden="true"></div>
     <div class="card-body">
-      <span class="pill">{{ item.type if item.type else info.title }}</span>
+      <span class="pill">{{ item.type if item.type else info.title }}</span>{% if item.condition %}<span class="pill">{{ item.condition }}</span>{% endif %}
       <h3><a href="{{ item.google }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a></h3>
       <div class="card-caption">{{ item.specs }}</div>
       {% if item.usage %}<p style="margin-top:10px">Best for: <strong>{{ item.usage }}</strong></p>{% endif %}

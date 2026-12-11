@@ -10,7 +10,7 @@
 <main class="container">
   <a class="back-link" href="/">← Back to home</a>
   <div class="page-head"><span class="eyebrow">⌁ Smart laptop search</span><h1>Find Your Next Laptop</h1><p>Set your budget and discover laptops that match your pocket and performance needs.</p></div>
-  <form method="POST" class="panel"><div class="field"><label>Maximum Budget (PKR)</label><input type="number" min="1" step="1" name="budget" value="{{ budget if budget is not none else '' }}" placeholder="Example: 150000" required><div class="hint">We'll show matching laptops from lower to higher price.</div></div><div class="form-actions"><button type="submit">⌕ &nbsp; Find Laptops</button></div></form>
+  <form method="POST" class="panel"><div class="field"><label>Maximum Budget (PKR)</label><input type="text" inputmode="text" name="budget" value="{{ budget_raw }}" placeholder="e.g. 50000 or 50k or 1.5 lakh" required><div class="hint">50k, 1.5 lakh, Rs 50000 — jis tarah likhein, samajh aa jayega. Kam budget par used laptops pehle dikhenge.</div></div><div class="form-actions"><button type="submit">⌕ &nbsp; Find Laptops</button></div></form>
   {% if message %}<div class="notice">{{ message }}</div>{% endif %}
   {% if laptops %}
     <div class="results-heading"><div><h2>Laptops Within Your Budget</h2><span>Compare the key specifications and open a Google search for any model.</span></div><span>{{ laptops|length }} laptop(s) found</span></div>
@@ -22,7 +22,7 @@
         <article class="laptop-card">
           <div class="card-top" aria-hidden="true"></div>
           <div class="card-body">
-            <span class="pill">{{ brand if brand else 'Laptop' }}</span>
+            <span class="pill">{{ brand if brand else 'Laptop' }}</span>{% if laptop.get('Laptop_Condition') %}<span class="pill">{{ laptop.get('Laptop_Condition') }}</span>{% endif %}
             <h3><a href="https://www.google.com/search?q={{ search_name|urlencode }}" target="_blank" rel="noopener noreferrer" title="Search {{ brand }} {{ model_name }} on Google">{{ brand }} {{ model_name }}</a></h3>
             <div class="card-caption">Laptop model · Click name to search online</div>
             <div class="spec-grid">

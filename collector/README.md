@@ -7,7 +7,7 @@ data badalta hai.
 
 ## Data kahan se aata hai?
 
-Sirf do websites se, kyunke in dono ki ijazat (robots.txt / terms) hai:
+Sirf un websites se jinki ijazat (robots.txt / terms) hai:
 
 1. **Mega.pk** — naye laptops (`mega.pk/laptop-price-pakistan/`,
    pehli asal run mein 181 mile, 170 sahi nikle).
@@ -16,13 +16,30 @@ Sirf do websites se, kyunke in dono ki ijazat (robots.txt / terms) hai:
    16 har page par, `?p=2` wali pagination). Sale walay card par do
    prices hoti hain; program kam wali (asal) price leta hai.
 
-**Used laptops ka sach:** Mega.pk par used laptops ka section hai hi
-nahi — unka Refurbished Laptops page 11 Dec 2026 ko check kiya, wahan
-0 products the. Daraz par used bohat hain lekin wahan automated data
-lena mana hai (neeche dekho). Is liye **used laptops abhi kisi allowed
-source se nahi mil rahe** aur collector unhein laata bhi nahi. Koi
-ghalat URL bana kar nahi lagaya gaya. Jab koi allowed used source mile
-ga, tab add hoga.
+## Used laptops kahan se aate hain? (students ke budget ke liye)
+
+Students ka asal budget 40 hazar se 1 lakh hota hai, aur naya laptop
+1 lakh se neeche milta hi nahi. Is liye used laptops ki **asal
+dukaanon** se data liya jata hai (11 Dec 2026 ko check kiya gaya —
+dono ki robots.txt listing pages ki ijazat deti hai aur terms mein
+scraping ki pabandi nahi):
+
+3. **NN Laptops** (Hafeez Center, Lahore) — used laptops
+   (`nnlaptops.com/shop/used-laptops`, **406 in stock**, 60 har page
+   par, `?page=2` pagination; zyada se zyada 8 pages / 400 laptops).
+   Specs title mein hote hain, masalan "HP 250 G9 | Core i3-1215U |
+   16GB RAM | 256GB SSD — Rs 80,000". **Sold out** walay skip ho jate
+   hain, sirf bikne walay rehte hain.
+4. **ITStock** (Islamabad) — used laptops
+   (`itstock.pk/product-category/used-laptops/`, takreeban **63
+   products**, 16 har page par, `/page/2/` pagination; zyada se zyada
+   6 pages). Masalan Dell Latitude 3300 (i5 8th gen, 8GB, 256GB SSD)
+   Rs 65,000 ka. Out of stock walay skip ho jate hain.
+
+In dono ka Condition "Used" aur Retailer dukaan ka naam hota hai, taake
+website par saaf pata chale ke ye used hai aur kahan milega. Mega.pk
+par used section hai hi nahi (Refurbished page par 0 products the), is
+liye used stock inhi dukaanon se aata hai.
 
 ## Tablets aur accessories kahan se aate hain?
 
@@ -51,16 +68,21 @@ Caps: kul tablets zyada se zyada 200 (`--max-tablets`), kul accessories
 zyada se zyada 250 (`--max-accessories`). COMING SOON aur bina price
 walay items skip ho jate hain.
 
-## Paklap, Galaxy.pk aur Daraz kyun nahi?
+## Paklap, Galaxy.pk, Daraz, OLX aur Techmen kyun nahi?
 
 - **Paklap aur Galaxy.pk** ke aage Cloudflare ka bot-check laga hai, yani
   woh khud keh rahe hain ke program se data na lo. Hum woh check bypass
   nahi karte — ye ghalat bhi hai aur viva mein pakra bhi jayega.
-- **Daraz** ki terms mein saaf likha hai ke automated tareeqe se data
-  lena mana hai. Is liye Daraz se used laptop bhi nahi le sakte, chahe
-  wahan bohat hain. Aur Mega.pk par used section hai hi nahi, to used
-  laptops filhaal collector mein nahi aate — ye baat viva mein saaf
-  kehni hai, overclaim nahi karna.
+- **Daraz aur OLX** ki terms mein saaf likha hai ke automated tareeqe
+  se (spiders, robots, crawlers, data mining tools) data lena mana hai.
+  Is liye wahan se used laptop nahi le sakte, chahe wahan bohat hain —
+  is ke bajaye NN Laptops aur ITStock jaisi asal dukaanon se lete hain
+  jahan ijazat hai. Ye baat viva mein saaf kehni hai.
+- **Techmen** (Hafeez Centre) ke aage Cloudflare ka block page hai
+  (11 Dec 2026 ko check kiya), is liye woh bhi nahi liya.
+- **Mohit Computers** (Saddar, Karachi) ki catalogue JavaScript se
+  banti hai, plain HTML mein cards aate hi nahi, is liye filhaal skip
+  hai — sirf 14 used laptops the wahan.
 
 ## Program polite (shareef) tareeqe se chalta hai
 

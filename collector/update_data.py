@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """LapWise polite data collector (prototype).
 
-Fetches laptop listings from two sources whose robots.txt / terms allow
+Fetches laptop listings from sources whose robots.txt / terms allow
 automated access, and normalizes them into the LapWise dataset schema:
 
   * Mega.pk   - new laptops   https://www.mega.pk/laptop-price-pakistan/
-  (Used laptops: Mega.pk has no used-laptops section - its Refurbished
-   Laptops page showed 0 products on 2026-12-11 - and Daraz, the big
-   used source, prohibits automated collection. So used laptops are
-   currently NOT collected; do not invent a used URL.)
   * Shophive  - laptops       https://www.shophive.com/laptops-computers/laptops
                 (pagination via ?p=2, ?p=3, ...)
+  * NN Laptops - used laptops https://nnlaptops.com/shop/used-laptops
+                (406 in stock on 2026-12-11, 60/page, ?page=2 pagination;
+                robots.txt allows /shop/, terms silent on scraping)
+  * ITStock   - used laptops  https://itstock.pk/product-category/used-laptops/
+                (~63 products, WooCommerce, /page/2/ pagination;
+                robots.txt allows the listing, terms silent on scraping)
+  (Mega.pk has no used-laptops section - its Refurbished Laptops page
+   showed 0 products on 2026-12-11 - so used stock comes from the two
+   specialist used-laptop shops above instead.)
   * Mega.pk   - tablets       https://www.mega.pk/multimediatablets/
   * Shophive  - tablets       https://www.shophive.com/tablets
   * Mega.pk   - accessories   selected laptop-accessory subcategories
@@ -19,7 +24,9 @@ automated access, and normalizes them into the LapWise dataset schema:
 Deliberately NOT targeted:
   * Paklap and Galaxy.pk - behind Cloudflare bot walls. We do not bypass
     bot checks.
-  * Daraz - its terms prohibit automated collection.
+  * Daraz and OLX - their terms prohibit automated collection.
+  * Techmen - behind a Cloudflare block page (checked 2026-12-11).
+  * Mohit Computers - catalogue is JS-rendered, plain HTML has no cards.
 
 Politeness rules baked in:
   * identifiable User-Agent naming the project,
@@ -60,7 +67,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-COLLECTOR_VERSION = "0.2.1"
+COLLECTOR_VERSION = "0.3.0"
 USER_AGENT = (
     "LapWiseDataCollector/0.1 "
     "(+https://github.com/UzairMohammad/LapWise; educational student project; "
@@ -100,6 +107,26 @@ SOURCES = [
         "kind": "shophive",
         "listing_url": "https://www.shophive.com/laptops-computers/laptops",
         "page_url": lambda base, n: base if n == 1 else f"{base}?p={n}",
+    },
+    {
+        "name": "NN Laptops (used)",
+        "retailer": "NN Laptops",
+        "condition": "Used",
+        "kind": "nn",
+        "listing_url": "https://nnlaptops.com/shop/used-laptops",
+        "page_url": lambda base, n: base if n == 1 else f"{base}?page={n}",
+        "max_pages": 8,        # 60/page -> up to ~480, cap below trims
+        "source_cap": 400,
+    },
+    {
+        "name": "ITStock (used)",
+        "retailer": "ITStock",
+        "condition": "Used",
+        "kind": "itstock",
+        "listing_url": "https://itstock.pk/product-category/used-laptops/",
+        "page_url": lambda base, n: base if n == 1 else f"{base}page/{n}/",
+        "max_pages": 6,        # 16/page, ~63 products observed
+        "source_cap": 100,
     },
 ]
 
@@ -233,6 +260,9 @@ def extract_processor(text: str) -> tuple[str, str]:
         (r"Ryzen\s+[3579]\s+PRO\s*\d{4}[A-Z]?", "AMD"),
         (r"Apple\s+M[1234](?:\s+(?:Pro|Max|Ultra))?", "Apple"),
         (r"\bM[1234]\s+(?:Pro|Max|Ultra)\b", "Apple"),
+        (r"Core\s+i[3579]\b", "Intel"),
+        (r"Ryzen\s+[3579]\b", "AMD"),
+        (r"\bM[1234]\b", "Apple"),
         (r"Celeron\s+\w+\d+", "Intel"),
         (r"Pentium\s+\w+\d+", "Intel"),
         (r"Athlon\s+\w+\d+", "AMD"),
@@ -260,6 +290,11 @@ def extract_ram_gb(text: str) -> int | None:
         return int(m.group(1))
     m = re.search(r"\b(\d{1,3})\s*GB\s+(?:LPDDR\dX?|DDR\d)\b", text, re.I)
     if m:
+        return int(m.group(1))
+    # Pipe-separated titles: "... | 8GB | 256GB SSD" - first small GB
+    # figure that is not the storage drive is the RAM.
+    for m in re.finditer(r"\b(4|8|12|16|24|32|64)\s*GB\b(?!\s*(?:SSD|HDD|NVMe|eMMC))",
+                         text, re.I):
         return int(m.group(1))
     return None
 
@@ -493,6 +528,124 @@ def parse_shophive_listing(html: str, base_url: str,
     return results
 
 
+def parse_nn_listing(html: str, base_url: str) -> list[dict]:
+    """Parse an NN Laptops used-laptops listing page.
+
+    Observed live 2026-12-11: 406 used laptops in stock, 60 cards/page,
+    ?page=N pagination. Cards link to /product/<slug>, specs are embedded
+    in the title ("HP 250 G9 | Core i3-1215U | 16GB RAM | 256GB SSD"),
+    price like "Rs 80,000", sold-out cards are labelled - those are
+    skipped so only buyable stock reaches the dataset.
+    Card HTML shape is fixture-assumed from the rendered page; the first
+    real run (and its WARNING line if this returns 0) confirms it.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    results, seen = [], set()
+    for anchor in soup.select('a[href*="/product/"]'):
+        href = urljoin(base_url, anchor.get("href", ""))
+        if href in seen:
+            continue
+        card = _card_container(anchor)
+        text = clean_text(card.get_text(" ", strip=True)) if card else ""
+        if re.search(r"sold\s*out|out of stock", text, re.I):
+            seen.add(href)
+            continue
+        title = clean_text(anchor.get("title") or anchor.get_text(" ", strip=True))
+        if len(title) < 8 and card:
+            heading = card.find(["h2", "h3", "h4"])
+            if heading:
+                title = clean_text(heading.get_text(" ", strip=True))
+        if len(title) < 8:
+            img = anchor.find("img") or (card.find("img") if card else None)
+            if img:
+                title = clean_text(img.get("alt", ""))
+        # Title may repeat inside card text with price appended; keep the
+        # spec-bearing part before the Rs price.
+        price = current_price(text)
+        if len(title) < 8 or price is None:
+            continue
+        seen.add(href)
+        results.append({
+            "title": title,
+            "spec_text": text,
+            "price": price,
+            "product_url": href,
+            "availability": "In Stock",
+            "condition": "Used",
+        })
+    return results
+
+
+def parse_itstock_listing(html: str, base_url: str) -> list[dict]:
+    """Parse an ITStock (WooCommerce) used-laptops listing page.
+
+    Observed live 2026-12-11: ~63 used laptops, 16 cards/page,
+    /page/N/ pagination, structured spec lines on each card
+    (processor / RAM / storage / screen), price like "Rs 65,000";
+    sale cards show old + current price (current = lower). Sold-out
+    WooCommerce cards carry an outofstock class / "Out of stock" text
+    and are skipped.
+    Card HTML shape is standard WooCommerce; first real run confirms.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    results, seen = [], set()
+    anchors = soup.select(
+        "li.product a.woocommerce-LoopProduct-link[href], "
+        ".products .product h2 a[href], "
+        "a.woocommerce-loop-product__link[href]")
+    if not anchors:  # generic fallback: /product/ links with an Rs price
+        anchors = [a for a in soup.find_all("a", href=True)
+                   if "/product/" in urlparse(urljoin(base_url, a["href"])).path]
+    for anchor in anchors:
+        href = urljoin(base_url, anchor.get("href", ""))
+        if href in seen or "/product/" not in urlparse(href).path:
+            continue
+        card = anchor
+        for _ in range(5):
+            if card is None:
+                break
+            classes = card.get("class", []) if hasattr(card, "get") else []
+            if "product" in classes and card.name in ("li", "div"):
+                break
+            card = card.parent
+        if card is None:
+            card = _card_container(anchor)
+        text = clean_text(card.get_text(" ", strip=True)) if card else ""
+        classes = card.get("class", []) if card is not None and hasattr(card, "get") else []
+        if "outofstock" in classes or re.search(r"out of stock|sold out", text, re.I):
+            seen.add(href)
+            continue
+        title = ""
+        if card:
+            heading = card.select_one(
+                ".woocommerce-loop-product__title, h2, h3")
+            if heading:
+                title = clean_text(heading.get_text(" ", strip=True))
+        if len(title) < 5:
+            title = clean_text(anchor.get("title")
+                               or anchor.get_text(" ", strip=True))
+        price = current_price(text)
+        if len(title) < 5 or price is None:
+            continue
+        seen.add(href)
+        results.append({
+            "title": title,
+            "spec_text": text,
+            "price": price,
+            "product_url": href,
+            "availability": "In Stock",
+            "condition": "Used",
+        })
+    return results
+
+
+LISTING_PARSERS = {
+    "mega": parse_mega_listing,
+    "shophive": parse_shophive_listing,
+    "nn": parse_nn_listing,
+    "itstock": parse_itstock_listing,
+}
+
 def parse_spec_table(html: str) -> dict[str, str]:
     """Extract label -> value pairs from product-page spec tables.
 
@@ -716,7 +869,8 @@ def write_outputs(rows: list[dict], output_dir: Path, source_counts: dict,
                    "products_total": tablets + accessories,
                    "product_sources": product_counts or {}},
         "collector_version": COLLECTOR_VERSION,
-        "note": "Live listings collected politely from Mega.pk and Shophive; "
+        "note": "Live listings collected politely from Mega.pk, Shophive, "
+                "NN Laptops (used) and ITStock (used); "
                 "the app should only switch to this data after validation.",
     }
     _atomic_write(meta_path, lambda fh: fh.write(json.dumps(meta, indent=2)))
@@ -1028,18 +1182,22 @@ def collect(fetcher: PoliteFetcher, max_pages: int, limit: int | None,
     for source in SOURCES:
         print(f"Source: {source['name']}")
         raw_listings: list[dict] = []
-        for page in range(1, max_pages + 1):
+        source_pages = min(max_pages, source.get("max_pages", max_pages))
+        for page in range(1, source_pages + 1):
             url = source["page_url"](source["listing_url"], page)
             html = fetcher.get(url)
             if html is None:
                 break
-            parser = (parse_mega_listing if source["kind"] == "mega"
-                      else parse_shophive_listing)
+            parser = LISTING_PARSERS[source["kind"]]
             found = parser(html, url)
             print(f"  page {page}: {len(found)} listings")
             if not found:
                 break
             raw_listings.extend(found)
+            if source.get("source_cap"):
+                raw_listings = raw_listings[:source["source_cap"]]
+                if len(raw_listings) >= source["source_cap"]:
+                    break
             if limit and len(rows) + len(raw_listings) >= limit:
                 break
 

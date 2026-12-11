@@ -180,21 +180,33 @@ def home():
 @app.route("/budget-finder", methods=["GET", "POST"])
 def budget_finder():
     laptops, budget, message = [], None, ""
+    budget_raw = ""
     if request.method == "POST":
-        try:
-            raw = request.form.get("budget", "").replace(",", "").replace("PKR", "").strip()
-            budget = float(raw)
-            if budget <= 0:
-                message = "Please enter a budget greater than zero."
+        budget_raw = request.form.get("budget", "").strip()
+        budget = parse_budget_value(budget_raw)
+        if budget is None:
+            message = ("Budget samajh nahi aaya — aise likhein: 50000, 50k "
+                       "ya 1.5 lakh.")
+        else:
+            matches = original_df[original_df["Price_PKR"] <= budget].copy()
+            # Low student budgets: used laptops first (best value there).
+            if budget <= 100000 and "Laptop_Condition" in matches.columns:
+                matches["_used_first"] = (~matches["Laptop_Condition"]
+                    .astype(str).str.lower()
+                    .isin(["used", "refurbished"])).astype(int)
+                matches = matches.sort_values(
+                    ["_used_first", "Price_PKR"], ascending=[True, False])
             else:
-                matches = original_df[original_df["Price_PKR"] <= budget].copy()
-                matches = matches.sort_values("Price_PKR", ascending=False).head(30)
-                laptops = records_with_scores(matches)
-                if not laptops:
-                    message = "No laptops were found within this budget. Try a higher budget."
-        except (ValueError, TypeError):
-            message = "Please enter a valid numeric budget."
-    return render_template("budget_finder.html", laptops=laptops, budget=budget, message=message)
+                matches = matches.sort_values("Price_PKR", ascending=False)
+            laptops = records_with_scores(matches.head(30))
+            if not laptops:
+                cheapest = original_df["Price_PKR"].min()
+                message = ("Is budget mein laptop nahi mila. Sab se sasta "
+                           "laptop PKR {:,.0f} ka hai — budget thora barha "
+                           "kar try karein.").format(cheapest)
+    return render_template("budget_finder.html", laptops=laptops,
+                           budget=budget, budget_raw=budget_raw,
+                           message=message)
 
 @app.route("/laptop/<laptop_id>")
 def laptop_details(laptop_id):
@@ -242,15 +254,15 @@ def recommendations():
         result = work[rules[usage]].copy() if usage in rules else work.copy()
 
         # Budget is optional. Blank budget means no budget limit.
-        raw_budget = request.form.get("budget", "").replace(",", "").strip()
+        raw_budget = request.form.get("budget", "").strip()
         if raw_budget:
-            try:
-                budget = float(raw_budget)
-                if budget > 0 and "Price_PKR" in result.columns:
-                    prices = pd.to_numeric(result["Price_PKR"], errors="coerce")
-                    result = result[prices <= budget].copy()
-            except ValueError:
-                message = "Please enter a valid numeric budget."
+            budget = parse_budget_value(raw_budget)
+            if budget is None:
+                message = ("Budget samajh nahi aaya — aise likhein: 50000, "
+                           "50k ya 1.5 lakh.")
+            elif "Price_PKR" in result.columns:
+                prices = pd.to_numeric(result["Price_PKR"], errors="coerce")
+                result = result[prices <= budget].copy()
 
         # Optional legacy filters are supported if submitted by an older template.
         for field, column in [
@@ -407,34 +419,88 @@ def clean_numeric(frame, column):
     ).fillna(0)
 
 
+_BUDGET_SUFFIXES = {
+    "lakh": 100000, "lac": 100000, "million": 1000000,
+    "hazar": 1000, "thousand": 1000, "k": 1000,
+}
+
+
+def parse_budget_value(raw):
+    """Parse one typed budget value from a form field. None = invalid.
+
+    Accepts: 50000, 50,000, 1,00,000, 50k, 50K, 50 k, 1.5 lakh, 2 lac,
+    Rs 50000, PKR 50,000, 50 hazar.
+    """
+    if raw is None:
+        return None
+    text = str(raw).strip().lower()
+    text = re.sub(r"^(?:rs\.?|pkr)\s*", "", text)
+    text = text.replace(",", "").strip()
+    if not text:
+        return None
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(lakh|lac|million|hazar|thousand|k)?",
+                         text)
+    if not match:
+        return None
+    value = float(match.group(1)) * _BUDGET_SUFFIXES.get(match.group(2), 1)
+    return value if value > 0 else None
+
+
 def parse_budget(text):
-    """Extract a PKR budget from English / Roman Urdu text. 0 = not found."""
-    lower = text.lower().replace(",", "")
-    match = re.search(r"(\d+(?:\.\d+)?)\s*(lakh|lac|million|hazar|thousand|k)\b", lower)
+    """Extract a PKR budget from English / Roman Urdu text. 0 = not found.
+
+    Understands 50k, 50 K, 1.5 lakh, 2 lac, 50 hazar, Rs 50,000,
+    1,00,000 and a plain 50000 in a buying sentence / short follow-up.
+    """
+    lower = str(text).lower()
+    match = re.search(r"(\d+(?:\.\d+)?)\s*(lakh|lac|million|hazar|thousand|k)\b",
+                      lower)
     if match:
-        multipliers = {"lakh": 100000, "lac": 100000, "million": 1000000,
-                       "hazar": 1000, "thousand": 1000, "k": 1000}
-        return float(match.group(1)) * multipliers[match.group(2)]
+        return float(match.group(1)) * _BUDGET_SUFFIXES[match.group(2)]
+    match = re.search(r"(?:rs\.?|pkr)\s*([\d,]{4,9})\b", lower)
+    if match:
+        return float(match.group(1).replace(",", ""))
     match = re.search(
-        r"(?:under|below|within|up\s*to|maximum|max|budget(?:\s*(?:of|is|hai))?|"
-        r"pkr|rs\.?)\s*[:\-]?\s*(\d{4,7})\b", lower)
+        r"(?:under|below|within|up\s*to|maximum|max|tak|budget(?:\s*(?:of|is|hai))?)"
+        r"\s*[:\-]?\s*([\d,]{4,9})\b", lower)
     if match:
-        return float(match.group(1))
-    if any(word in lower for word in ["budget", "under", "price", "qeemat", "kitne"]):
-        match = re.search(r"\b(\d{5,7})\b", lower)
-        if match:
-            return float(match.group(1))
+        return float(match.group(1).replace(",", ""))
+    # Plain amount: "50000", "1,00,000", or in a buying sentence.
+    match = re.search(r"\b(\d{1,3}(?:,\d{2,3})+|\d{5,7})\b", lower)
+    if match and (len(lower.split()) <= 6 or any(
+            word in lower for word in
+            ["budget", "under", "price", "qeemat", "kitne", "laptop",
+             "tablet", "chahiye", "dikhao", "tak"])):
+        return float(match.group(1).replace(",", ""))
     return 0
+
+
+def detect_condition(text):
+    """'Used', 'New' or '' from English / Roman Urdu intent words."""
+    lower = str(text).lower()
+    if any(word in lower for word in
+           ["used", "second hand", "second-hand", "purana", "purani",
+            "refurbished", "pre-owned", "pre owned"]):
+        return "Used"
+    if any(word in lower for word in
+           ["brand new", "naya laptop", "nayi", "naya", "new laptop",
+            "sirf new", "only new"]):
+        return "New"
+    return ""
 
 
 def detect_usage(text):
     lower = text.lower()
     for usage, words in {
-        "Gaming": ["gaming", "game", "games"],
-        "Programming": ["programming", "coding", "developer", "software"],
+        "Gaming": ["gaming", "game", "games", "gta", "pubg", "valorant"],
+        "Programming": ["programming", "coding", "developer", "software",
+                        "code karna", "web development", "app development"],
         "AI / Machine Learning": ["machine learning", "artificial intelligence", " ai ", "ml "],
-        "Video Editing": ["video editing", "editing", "premiere", "photoshop", "design"],
-        "Office Work": ["office", "study", "parhai", "student", "university", "classes", "school"],
+        "Video Editing": ["video editing", "editing", "premiere", "photoshop",
+                          "design", "graphic", "youtube"],
+        "Office Work": ["office", "study", "parhai", "padhai", "student",
+                        "university", "classes", "school", "college",
+                        "assignment", "online classes", "daftar"],
     }.items():
         if any(word in lower for word in words):
             return usage
@@ -455,13 +521,15 @@ def laptop_card(row):
         "url": "/laptop/" + str(row.get("Laptop_ID", "")),
         "google": "https://www.google.com/search?q=" + quote_plus(
             brand + " " + model + " laptop price Pakistan"),
+        "condition": str(row.get("Laptop_Condition", "") or ""),
         "retailer": str(row.get("Retailer", "") or "LapWise dataset"),
         "availability": str(row.get("Availability", "") or "Check with store"),
         "product_url": str(row.get("Product_URL", "") or ""),
     }
 
 
-def find_laptops(text, budget=0, usage="", limit=5):
+def find_laptops(text, budget=0, usage="", limit=5, condition="",
+                 prefer_used=False):
     work = original_df.copy()
     for column in ["RAM_GB", "Processor_Cores", "GPU_VRAM_GB", "Storage_GB", "Price_PKR"]:
         work[column] = clean_numeric(work, column)
@@ -488,12 +556,37 @@ def find_laptops(text, budget=0, usage="", limit=5):
     if ram_match:
         wanted = float(ram_match.group(1) or ram_match.group(2))
         work = work[work["RAM_GB"] >= wanted]
+    if condition and "Laptop_Condition" in work.columns:
+        cond = work["Laptop_Condition"].astype(str).str.lower()
+        if condition == "Used":  # used intent also accepts refurbished
+            work = work[cond.isin(["used", "refurbished"])]
+        else:
+            work = work[cond == condition.lower()]
     if budget > 0:
         work = work[work["Price_PKR"] <= budget]
     work = add_value_scores(work)
     if not work.empty:
-        work = work.sort_values(["Value_Score", "Price_PKR"], ascending=[False, True])
+        if prefer_used and "Laptop_Condition" in work.columns:
+            # Low student budgets: used machines first (best value), then
+            # by value score. New laptops still appear after them.
+            work["_used_first"] = (~work["Laptop_Condition"].astype(str)
+                                   .str.lower().isin(["used", "refurbished"])
+                                   ).astype(int)
+            work = work.sort_values(
+                ["_used_first", "Value_Score", "Price_PKR"],
+                ascending=[True, False, True])
+        else:
+            work = work.sort_values(["Value_Score", "Price_PKR"],
+                                    ascending=[False, True])
     return [laptop_card(row) for _, row in work.head(limit).iterrows()]
+
+
+def find_nearest_laptops(text, budget, usage="", condition="", limit=3):
+    """Closest laptops at/above an unmatched budget (no dead end)."""
+    cards = find_laptops(text, 0, usage, limit=200, condition=condition)
+    above = [c for c in cards if c["price"] > budget]
+    above.sort(key=lambda c: c["price"])
+    return above[:limit]
 
 
 def product_card(row):
@@ -504,6 +597,7 @@ def product_card(row):
         "price": float(pd.to_numeric(str(row.get("Price_PKR", 0)).replace(",", ""), errors="coerce") or 0),
         "score": None,
         "specs": str(row.get("Key_Specs", "")),
+        "condition": str(row.get("Condition", "") or ""),
         "url": "/explore/" + ("tablets" if category == "tablet" else "accessories"),
         "google": "https://www.google.com/search?q=" + quote_plus(
             brand + " " + model + " price Pakistan"),
@@ -545,11 +639,15 @@ def find_products(text, budget=0, limit=5):
 
 
 def detect_language(text):
-    """'hindi' (Devanagari), 'roman_urdu' or 'english' - for reply language."""
-    if re.search(r"[ऀ-ॿ]", text):
-        return "hindi"
+    """'roman_urdu' or 'english' - for reply language.
+
+    Devanagari input also gets a Roman Urdu reply: the site owner and
+    most users here read Roman Urdu, not Hindi script.
+    """
+    if re.search(r"[\u0900-\u097F]", text):
+        return "roman_urdu"
     lower = text.lower()
-    roman_urdu_words = ["kaise", "kese", "kya haal", "haal hai", "tum", "aap",
+    roman_urdu_words = ["salam", "assalamualaikum", "kaise", "kese", "kya haal", "haal hai", "tum", "aap",
                         "batao", "bataiye", "chahiye", "dhoondh", "kitna",
                         "kitne", "shukriya", "theek", "konsa", "kaun sa",
                         "milega", "kahan"]
@@ -572,9 +670,6 @@ def small_talk_reply(text):
                           "Aap kaise hain? Bataiye, aap kaun sa laptop dhoondh "
                           "rahe hain? Apna budget aur use bata dein, main best "
                           "options nikaal deta hoon.",
-            "hindi": "हाँ, मैं बिल्कुल ठीक हूँ, पूछने के लिए शुक्रिया! 😊 आप कैसे हैं? "
-                     "बताइए, आप कौन सा laptop ढूंढ रहे हैं? अपना budget और use बता "
-                     "दीजिए, मैं आपके लिए best options निकाल देता हूँ।",
         },
         "greeting": {
             "english": "Hello! 👋 I am LapWise AI, and yes, I am fine and ready "
@@ -585,9 +680,6 @@ def small_talk_reply(text):
                           "aur aapki madad ke liye tayyar. Aap kaun sa laptop "
                           "dhoondh rahe hain? Budget aur use bata dein — jaise "
                           "\"study ke liye 80k tak\" ya \"gaming laptop under 2 lakh\".",
-            "hindi": "नमस्ते! 👋 मैं LapWise AI हूँ, बिल्कुल ठीक और आपकी मदद के लिए "
-                     "तैयार। आप कौन सा laptop ढूंढ रहे हैं? Budget और use बता "
-                     "दीजिए — जैसे \"study के लिए 80k तक\" या \"gaming laptop under 2 lakh\"।",
         },
         "who_are_you": {
             "english": "I am LapWise AI, your laptop, tablet and accessories "
@@ -602,12 +694,6 @@ def small_talk_reply(text):
                           "sakta hoon, models compare kar sakta hoon, aur ye bhi "
                           "bata sakta hoon ke kaun sa laptop kis provider (store) "
                           "ke paas available hai. Aap kaun sa laptop dhoondh rahe hain?",
-            "hindi": "मैं LapWise AI हूँ — laptop, tablet और accessories खरीदने में "
-                     "आपकी मदद करने वाला assistant। मैं budget और use के हिसाब से "
-                     "laptop suggest कर सकता हूँ, specifications की estimated price "
-                     "बता सकता हूँ, models compare कर सकता हूँ, और ये भी बता सकता "
-                     "हूँ कि कौन सा laptop किस provider (store) के पास available है। "
-                     "आप कौन सा laptop ढूंढ रहे हैं?",
         },
         "thanks": {
             "english": "You are most welcome! 😊 If you need anything else — "
@@ -615,40 +701,35 @@ def small_talk_reply(text):
             "roman_urdu": "Bohat shukriya, khushi hui madad kar ke! 😊 Aur kuch "
                           "chahiye ho — doosra laptop, tablet ya accessories — "
                           "to bas poochh lein.",
-            "hindi": "बहुत शुक्रिया, मदद करके खुशी हुई! 😊 और कुछ चाहिए हो — "
-                     "दूसरा laptop, tablet या accessories — तो बस पूछ लीजिए।",
         },
         "bye": {
             "english": "Goodbye! 👋 Come back anytime you need help choosing a "
                        "laptop, tablet or accessories.",
             "roman_urdu": "Allah Hafiz! 👋 Jab bhi laptop, tablet ya accessories "
                           "choose karne mein madad chahiye ho, aa jaiye ga.",
-            "hindi": "अलविदा! 👋 जब भी laptop, tablet या accessories चुनने में "
-                     "मदद चाहिए हो, आ जाइएगा।",
         },
     }
     patterns = [
         ("how_are_you", ["how are you", "how r u", "how's it going", "kya haal",
-                         "kaise ho", "kese ho", "haal hai", "कैसे हो",
-                         "क्या हाल", "कैसा है", "कैसे हैं"]),
+                         "kaise ho", "kese ho", "haal hai", ]),
         ("who_are_you", ["who are you", "your name", "tum kaun", "aap kaun",
-                         "what can you do", "kya kar sakte", "तुम कौन",
-                         "आप कौन", "तुम्हारा नाम", "क्या कर सकते"]),
-        ("thanks", ["thank", "shukriya", "शुक्रिया", "धन्यवाद"]),
-        ("bye", ["bye", "allah hafiz", "अलविदा", "goodbye"]),
+                         "what can you do", "kya kar sakte", ]),
+        ("thanks", ["thank", "shukriya", ]),
+        ("bye", ["bye", "allah hafiz", "goodbye"]),
         ("greeting", ["hi", "hello", "hey", "salam", "assalamualaikum", "aoa",
-                      "नमस्ते", "हेलो"]),
+                      ]),
     ]
     for key, keywords in patterns:
         if key == "greeting":
-            if re.fullmatch(r"(hi|hello|hey|salam|assalamualaikum|aoa|नमस्ते|हेलो)[!. ]*", lower):
+            if re.fullmatch(r"(hi|hello|hey|salam|assalamualaikum|aoa)[!. ]*", lower):
                 return replies[key][language]
         elif any(keyword in lower for keyword in keywords):
             return replies[key][language]
     return None
 
 
-def offline_reply(text, laptops, products, budget, usage, over_budget=False):
+def offline_reply(text, laptops, products, budget, usage, over_budget=False,
+                  condition="", prefer_used=False):
     """Rule-based answers used when no Gemini API key is configured."""
     lower = text.lower().strip()
     talk = small_talk_reply(text)
@@ -657,7 +738,7 @@ def offline_reply(text, laptops, products, budget, usage, over_budget=False):
     availability_words = ["kahan milega", "kahan available", "kis provider",
                           "which provider", "where available", "which store",
                           "provider ke paas", "available hai", "retailer",
-                          "कहाँ मिलेगा", "किस provider", "available है"]
+                          ]
     items_for_availability = products or laptops
     if items_for_availability and any(word in lower for word in availability_words):
         lines = ["Ye options in providers (stores) ke paas available hain:"]
@@ -704,17 +785,27 @@ def offline_reply(text, laptops, products, budget, usage, over_budget=False):
             return answer
     items = products or laptops
     if items and over_budget:
-        return ("I could not find a match within PKR {:,.0f} in the current LapWise "
-                "dataset. These are the closest options, priced above that budget — "
-                "consider increasing the budget or choosing a used/refurbished model."
+        return ("Is budget (PKR {:,.0f}) mein exact match nahi mila, lekin "
+                "ye sab se qareeb options hain jo budget se thora oopar "
+                "hain. Budget thora barha lein, ya used laptop dekh lein — "
+                "used mein isi qeemat par behtar specs mil jate hain."
                 .format(budget))
     if items:
         intro = "Here are the best matches I found in the LapWise dataset"
+        if condition == "Used":
+            intro += " (used laptops)"
+        elif condition == "New":
+            intro += " (new laptops)"
         if usage:
             intro += " for " + usage
         if budget:
             intro += " within PKR {:,.0f}".format(budget)
-        return intro + ". Tap a card to see details, or ask me to compare any two of them."
+        intro += ". Tap a card to see details, or ask me to compare any two of them."
+        if prefer_used and laptops:
+            intro += ("\nIs budget mein used laptops best value dete hain, "
+                      "is liye used options pehle dikha raha hoon — condition "
+                      "aur provider har card par likha hai.")
+        return intro
     return ("I could not find an exact match in the current LapWise dataset. "
             "Try a higher budget, or tell me the use (study, gaming, programming, editing) "
             "and your budget — for example \"programming laptop under 1.5 lakh\".")
@@ -730,8 +821,9 @@ def gemini_reply(text, history, laptops, products):
     context = "\n".join(listings) if listings else "(no matching listings in the dataset)"
     system_instruction = (
         "You are LapWise AI, a friendly laptop, tablet and accessories buying assistant "
-        "for users in Pakistan (prices in PKR). Reply in the same language the user used "
-        "(English, Roman Urdu or Urdu). Be helpful and concise, use short paragraphs or "
+        "for users in Pakistan (prices in PKR). Reply in English or Roman Urdu "
+        "(Latin script only, never Hindi/Devanagari script). For budgets up to "
+        "PKR 100,000 prefer used laptops from the listings and say so in Roman Urdu. Be helpful and concise, use short paragraphs or "
         "bullet points. When recommending products, use ONLY the LapWise listings provided "
         "below and quote their prices exactly; never invent a listing or a price. If no "
         "listing fits, say so and give general buying advice, clearly labelled as general "
@@ -787,38 +879,60 @@ def assistant():
                         "\"I need a laptop for study under 80k.\"",
                         "laptops": [], "products": [], "mode": "offline"})
     lower = text.lower()
-    # Follow-up messages ("2 lakh", "HP ka dikhao") inherit the previous
-    # question so the search keeps its budget/use/category context.
-    search_text = text
+    # Conversation context: follow-ups ("aur sasta", "used dikhao", "50k",
+    # "HP ka") inherit budget/use/condition/category from earlier turns,
+    # while anything stated in the current message overrides it.
     previous_user = [str(turn.get("text", "")) for turn in (history or [])
                      if turn.get("role") == "user" and turn.get("text")]
-    if previous_user and len(text.split()) <= 4:
-        search_text = previous_user[-1] + " " + text
-    budget = parse_budget(search_text)
-    usage = detect_usage(search_text)
+    prev_text = " ".join(previous_user[-3:])
+    followup_words = ["aur sasta", "sasta", "is se mehnga", "mehnga",
+                      "used dikhao", "naya dikhao", "aur dikhao",
+                      "doosra", "dusra", "aur options"]
+    is_followup = len(text.split()) <= 6 or any(w in lower for w in followup_words)
+    search_text = (prev_text + " " + text) if (previous_user and is_followup) else text
+    budget = parse_budget(text) or (parse_budget(prev_text) if is_followup else 0)
+    if any(w in lower for w in ["aur sasta", "sasta wala", "kam budget"]):
+        budget = budget * 0.8 if budget else 50000
+    elif any(w in lower for w in ["is se mehnga", "mehnga wala", "budget barha"]):
+        budget = budget * 1.5 if budget else 0
+    usage = detect_usage(text) or (detect_usage(prev_text) if is_followup else "")
+    condition = detect_condition(text) or \
+        (detect_condition(prev_text) if is_followup else "")
     search_lower = search_text.lower()
     wants_tablet = any(word in search_lower for word in TABLET_KEYWORDS)
     wants_accessory = any(word in search_lower for word in ACCESSORY_KEYWORDS)
-    compare_categories = ("tablet" in search_lower and "laptop" in search_lower)
+    if "laptop" in lower:  # explicitly back to laptops
+        wants_tablet = wants_accessory = False
+    compare_categories = ("tablet" in search_lower and "laptop" in search_lower
+                          and not is_followup)
+    # Low student budget: used laptops give the best value there.
+    prefer_used = bool(budget and budget <= 100000 and condition != "New"
+                       and not wants_tablet and not wants_accessory)
     laptops, products = [], []
     is_greeting = bool(small_talk_reply(text)) and not budget and not any(
         word in lower for word in ["laptop", "tablet", "mouse", "keyboard",
-                                   "gaming", "budget", "price"])
+                                   "gaming", "budget", "price", "used"])
     if is_greeting:
         pass
     elif compare_categories:
-        laptops = find_laptops(search_text, budget, usage, limit=3)
+        laptops = find_laptops(search_text, budget, usage, limit=3,
+                               condition=condition, prefer_used=prefer_used)
         products = find_products(search_text, budget, limit=3)
     elif wants_tablet or wants_accessory:
         products = find_products(search_text, budget)
     else:
-        laptops = find_laptops(search_text, budget, usage)
+        laptops = find_laptops(search_text, budget, usage,
+                               condition=condition, prefer_used=prefer_used)
     over_budget = False
     if budget and not laptops and not products and not is_greeting:
         if wants_tablet or wants_accessory:
             products = find_products(search_text, 0, limit=3)
         else:
-            laptops = find_laptops(search_text, 0, usage, limit=3)
+            # Nearest options above budget instead of a dead end; relax
+            # usage/condition if even that finds nothing.
+            laptops = find_nearest_laptops(search_text, budget, usage, condition)
+            if not laptops:
+                laptops = find_nearest_laptops(search_text, budget)
         over_budget = bool(laptops or products)
     mode = "offline"
     reply = None
@@ -829,7 +943,8 @@ def assistant():
         except Exception:
             reply = None  # fall through to the offline assistant
     if not reply:
-        reply = offline_reply(text, laptops, products, budget, usage, over_budget)
+        reply = offline_reply(text, laptops, products, budget, usage,
+                              over_budget, condition, prefer_used)
     return jsonify({"reply": reply, "laptops": laptops,
                     "products": products + laptops, "mode": mode})
 
@@ -986,7 +1101,8 @@ CATEGORIES = {
 def explore(category=None):
     if category is None:
         return render_template("explore.html", categories=CATEGORIES,
-                               category=None, items=[], types=[], selected={})
+                               category=None, items=[], types=[], selected={},
+                               message="")
     if category not in CATEGORIES:
         abort(404)
     selected = {
@@ -995,15 +1111,17 @@ def explore(category=None):
         "usage": request.values.get("usage", "").strip(),
         "sort": request.values.get("sort", "price_low").strip(),
     }
-    items, types = [], []
+    items, types, message = [], [], ""
     if category == "laptops":
         work = original_df.copy()
         work["Price_PKR"] = clean_numeric(work, "Price_PKR")
         if selected["budget"]:
-            try:
-                work = work[work["Price_PKR"] <= float(selected["budget"].replace(",", ""))]
-            except ValueError:
-                pass
+            budget_value = parse_budget_value(selected["budget"])
+            if budget_value is None:
+                message = ("Budget samajh nahi aaya — aise likhein: 50000, "
+                           "50k ya 1.5 lakh.")
+            else:
+                work = work[work["Price_PKR"] <= budget_value]
         work = add_value_scores(work)
         if selected["sort"] == "price_low":
             work = work.sort_values("Price_PKR")
@@ -1025,10 +1143,12 @@ def explore(category=None):
                 work = work[work["Usage"].astype(str).str.lower()
                             .str.contains(selected["usage"].lower())]
             if selected["budget"]:
-                try:
-                    work = work[work["Price_PKR"] <= float(selected["budget"].replace(",", ""))]
-                except ValueError:
-                    pass
+                budget_value = parse_budget_value(selected["budget"])
+                if budget_value is None:
+                    message = ("Budget samajh nahi aaya — aise likhein: "
+                               "50000, 50k ya 1.5 lakh.")
+                else:
+                    work = work[work["Price_PKR"] <= budget_value]
             work = work.sort_values("Price_PKR",
                                     ascending=(selected["sort"] != "price_high"))
             items = [product_card(row) for _, row in work.iterrows()]
@@ -1037,7 +1157,7 @@ def explore(category=None):
                 item["usage"] = str(row.get("Usage", ""))
     return render_template("explore.html", categories=CATEGORIES, category=category,
                            info=CATEGORIES[category], items=items, types=types,
-                           selected=selected)
+                           selected=selected, message=message)
 
 
 if __name__ == "__main__":

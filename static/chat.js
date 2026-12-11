@@ -40,7 +40,7 @@
             'Which laptop are you looking for? Aap apna budget aur use bata ' +
             "dein — jaise 'study ke liye 80k tak' ya 'gaming laptop under " +
             "2 lakh'. Main best options ke saath ye bhi bata dunga ke woh " +
-            'kis provider (store) ke paas available hain.';
+            'kis provider (store) ke paas available hain. Budget 50k ya 1.5 lakh likhna bhi chalega, aur used laptop chahiye to bas "used laptop 50k" keh dein.';
           showChips();
           messages.scrollTop = messages.scrollHeight;
         }, 850);
@@ -55,6 +55,7 @@
     if (chipsBox.childElementCount) return;
     [
       ['🎓 Study laptop under 80k', 'I need a laptop for study under 80k'],
+      ['♻️ Used laptop 50k', 'Used laptop under 50k for study'],
       ['🎮 Gaming laptop', 'Gaming laptop under 3 lakh'],
       ['💻 Programming laptop', 'Programming laptop under 1.5 lakh'],
       ['📱 Tablet for drawing', 'Tablet for drawing under 1 lakh'],
@@ -98,6 +99,11 @@
     price.textContent = 'PKR ' + Number(item.price).toLocaleString() +
       (item.score !== null && item.score !== undefined ? ' · Value ' + item.score + '/100' : '');
     card.append(price);
+    if (item.condition) {
+      const cond = document.createElement('p');
+      cond.textContent = 'Condition: ' + item.condition;
+      card.append(cond);
+    }
     if (item.retailer) {
       const retailer = document.createElement('p');
       retailer.textContent = '🏪 Available at: ' + item.retailer +

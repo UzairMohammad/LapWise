@@ -58,8 +58,18 @@ class SourceUrlTests(unittest.TestCase):
                          "https://www.mega.pk/laptop-price-pakistan/")
         self.assertEqual(urls["Shophive"],
                          "https://www.shophive.com/laptops-computers/laptops")
-        # No used-laptops source: Mega has none, Daraz prohibits it.
-        self.assertFalse(any("used" in u for u in urls.values()))
+        # Used laptops come from specialist shops (robots allow, terms
+        # silent); Daraz/OLX prohibit automated collection, Techmen is
+        # Cloudflare-blocked - none of those may appear as sources.
+        self.assertEqual(urls["NN Laptops (used)"],
+                         "https://nnlaptops.com/shop/used-laptops")
+        self.assertEqual(urls["ITStock (used)"],
+                         "https://itstock.pk/product-category/used-laptops/")
+        for banned in ("daraz", "olx", "techmen", "paklap", "galaxy"):
+            self.assertFalse(any(banned in u for u in urls.values()), banned)
+        used = [x for x in ud.SOURCES if x["condition"] == "Used"]
+        self.assertEqual({x["retailer"] for x in used},
+                         {"NN Laptops", "ITStock"})
 
     def test_product_source_urls(self):
         urls = {s["name"]: s["listing_url"] for s in ud.PRODUCT_SOURCES}
@@ -364,3 +374,54 @@ class ZeroListingWarningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NNUsedListingTests(unittest.TestCase):
+    def setUp(self):
+        self.items = ud.parse_nn_listing(
+            load("nn_used_listing.html"),
+            "https://nnlaptops.com/shop/used-laptops")
+
+    def test_sold_out_skipped_and_specs_in_title(self):
+        self.assertEqual(len(self.items), 2)  # MacBook sold out
+        hp = self.items[0]
+        self.assertEqual(hp["price"], 80000)
+        self.assertEqual(hp["condition"], "Used")
+        self.assertTrue(hp["product_url"].endswith(
+            "/product/hp-250-g9-core-i3-1215u"))
+
+    def test_normalize_used_row(self):
+        source = [x for x in ud.SOURCES if x["kind"] == "nn"][0]
+        row = ud.normalize(self.items[1], source, source["listing_url"],
+                           today=TODAY)
+        self.assertEqual(row["Laptop_Condition"], "Used")
+        self.assertEqual(row["Retailer"], "NN Laptops")
+        self.assertEqual(row["Data_Source_Type"], "Live Listing")
+        self.assertEqual(int(row["RAM_GB"]), 8)
+        self.assertEqual(int(row["Storage_GB"]), 256)
+        self.assertTrue(ud.is_valid(row))
+        self.assertEqual(set(ud.SCHEMA) - set(row), set())
+
+
+class ITStockUsedListingTests(unittest.TestCase):
+    def setUp(self):
+        self.items = ud.parse_itstock_listing(
+            load("itstock_used_listing.html"),
+            "https://itstock.pk/product-category/used-laptops/")
+
+    def test_out_of_stock_skipped_sale_price_lower(self):
+        self.assertEqual(len(self.items), 2)
+        prices = {i["title"]: i["price"] for i in self.items}
+        self.assertEqual(prices["Dell Latitude 3300"], 65000)
+        self.assertEqual(prices["Dell Latitude 7270"], 60000)  # sale price
+
+    def test_normalize_used_row(self):
+        source = [x for x in ud.SOURCES if x["kind"] == "itstock"][0]
+        row = ud.normalize(self.items[0], source, source["listing_url"],
+                           today=TODAY)
+        self.assertEqual(row["Brand"], "Dell")
+        self.assertEqual(row["Laptop_Condition"], "Used")
+        self.assertEqual(row["Retailer"], "ITStock")
+        self.assertEqual(int(row["RAM_GB"]), 8)
+        self.assertEqual(int(row["Storage_GB"]), 256)
+        self.assertTrue(ud.is_valid(row))
