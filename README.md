@@ -4,11 +4,12 @@
 ![Flask](https://img.shields.io/badge/Flask-Web%20App-black)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458)
 ![Gemini AI](https://img.shields.io/badge/Gemini-AI%20Assistant-8E75B2)
-![Dataset](https://img.shields.io/badge/Dataset-520%20Laptops-success)
+![Dataset](https://img.shields.io/badge/Dataset-711%20Laptops-success)
 
 LapWise helps users in Pakistan choose the right laptop, tablet or accessory
-for their budget and use case. It combines a real laptop dataset (520 listings
-with prices in PKR, retailers and availability) with smart recommendations, a
+for their budget and use case. It combines real listings collected from Pakistani retailers
+(711 laptops — new and used — plus tablets and accessories, refreshed
+every 3 months) with smart recommendations, a
 specification-based price estimator, side-by-side comparison, market analytics
 and an AI assistant powered by Google Gemini.
 
@@ -26,8 +27,10 @@ and an AI assistant powered by Google Gemini.
 - **Laptop Comparison** — compare 2–3 laptops side by side
 - **Market Analytics** — brand and RAM-wise price statistics
 - **Provider information** — every laptop shows where it is available
-  (Paklap, Shophive, Galaxy.pk, Mega.pk, Telemart and more) with In Stock /
-  Out of Stock status and a Visit Store link
+  (Mega.pk, Shophive, NN Laptops for used) with condition, price and a
+  Visit Store link
+- **Natural budget input** — type `50k`, `1.5 lakh` or `50000`; used laptops
+  for student budgets start around PKR 20,000
 - **LapWise AI Assistant** — a cute animated robot chatbot that greets you,
   understands English and Roman Urdu, remembers the conversation, and
   recommends products grounded in the dataset. It works with the Gemini API
@@ -43,15 +46,18 @@ and an AI assistant powered by Google Gemini.
 | Data | Pandas, CSV datasets |
 | Frontend | HTML (Jinja templates), CSS, JavaScript |
 | AI | Google Gemini API (`gemini-2.5-flash`) with offline fallback |
-| Deployment | Gunicorn + Render |
+| Deployment | PythonAnywhere (live), Microsoft Store (PWA package, in certification) |
 
 ## 📊 Dataset
 
-- **520 laptops** across 9 brands and 8 Pakistani retailers
-- 85 verified listings + 435 market-calibrated records
-- Prices from PKR 45,000 to PKR 1,107,000 (median PKR 232,750)
-- Starter catalogue of 14 tablets and 20 accessories
-  (`dataset/processed/tablets_accessories.csv`, approximate prices)
+- **711 laptops** collected from real retailer listings: 327 new
+  (Mega.pk + Shophive) and 384 used (NN Laptops), plus 149 tablets and
+  233 accessories (as of 2026-12-11; median laptop price PKR 189,999)
+- A scheduled collector (`collector/update_data.py`, run by GitHub Actions)
+  re-collects listings every 3 months; the site footer shows the
+  last-updated date. See `collector/README.md`.
+- The original 520-laptop dataset (85 verified + 435 market-calibrated
+  records) is kept in the repo as the fallback dataset.
 
 ## 🚀 Run Locally
 
@@ -75,9 +81,10 @@ Never commit your `.env` file or share your API key.
 
 ## 🌐 Deployment
 
-This project is ready for [Render](https://render.com): `render.yaml` contains
-the build and start commands. Connect the repository, add `GEMINI_API_KEY` as
-an environment variable, and deploy.
+Live at [uzairmuhammad.pythonanywhere.com](https://uzairmuhammad.pythonanywhere.com).
+LapWise is also an installable PWA and has been submitted to the
+Microsoft Store (in certification). `render.yaml` is included for
+Render-style deployments.
 
 ## 📁 Project Structure
 
@@ -98,7 +105,6 @@ LapWise/
 
 ## 🔮 Future Improvements
 
-- Real-time price updates from retailer websites
 - User accounts with saved favourites and price alerts
 - More tablets and accessories with verified listings
 
