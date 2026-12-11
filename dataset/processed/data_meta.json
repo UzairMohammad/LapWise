@@ -1,14 +1,18 @@
 {
   "last_updated": "2026-12-11",
   "sources": [
+    "ITStock (used)",
     "Mega.pk (new)",
+    "NN Laptops (used)",
     "Shophive"
   ],
   "counts": {
     "Mega.pk (new)": 181,
     "Shophive": 160,
-    "total": 327,
-    "laptops_total": 327,
+    "NN Laptops (used)": 400,
+    "ITStock (used)": 0,
+    "total": 711,
+    "laptops_total": 711,
     "tablets": 149,
     "accessories": 233,
     "products_total": 382,
@@ -23,6 +27,6 @@
       "Shophive accessories": 50
     }
   },
-  "collector_version": "0.2.1",
-  "note": "Live listings collected politely from Mega.pk and Shophive; the app should only switch to this data after validation."
+  "collector_version": "0.3.0",
+  "note": "Live listings collected politely from Mega.pk, Shophive, NN Laptops (used) and ITStock (used); the app should only switch to this data after validation."
 }
