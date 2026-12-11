@@ -1,28 +1,37 @@
 <!DOCTYPE html>
 <html><body>
-<!-- Fixture authored from observed Shophive (Magento) card structure
-     (2026-12-10): long spec-heavy titles, "Rs 160,999.00" prices,
-     root-level product slugs. Not scraped HTML. -->
+<!-- Fixture matching Shophive cards observed live 2026-12-11:
+     image link + h2 name link to root-level slug, "Rs 1,399,999.00"
+     price text, sale card with -12% badge and a second higher price.
+     Not scraped HTML. -->
 <ol class="products list items product-items">
   <li class="item product product-item">
     <div class="product-item-info">
-      <a class="product-item-link" href="https://www.shophive.com/asus-tuf-gaming-f15-fx507zc4-core-i5-12500h-16gb-512gb-ssd-rtx-3050-4gb-15-6-fhd-144hz-windows-11">
-        ASUS TUF Gaming F15 FX507ZC4 Core i5-12500H 16GB RAM 512GB SSD RTX 3050 4GB 15.6" FHD 144Hz Windows 11</a>
-      <div class="price-box"><span class="price">Rs 234,999.00</span></div>
+      <a class="product photo product-item-photo" href="https://www.shophive.com/asus-tuf-gaming-f15-fx507zc4-core-i5-12500h-16gb-512gb-ssd-rtx-3050-4gb-15-6-fhd-144hz-windows-11"><img src="tuf.jpg" alt="ASUS TUF"></a>
+      <div class="product details product-item-details">
+        <h2 class="product name product-item-name"><a class="product-item-link" href="https://www.shophive.com/asus-tuf-gaming-f15-fx507zc4-core-i5-12500h-16gb-512gb-ssd-rtx-3050-4gb-15-6-fhd-144hz-windows-11">ASUS TUF Gaming F15 FX507ZC4 Core i5-12500H 16GB RAM 512GB SSD RTX 3050 4GB 15.6" FHD 144Hz Windows 11</a></h2>
+        <span class="discount-badge">-12%</span>
+        <div class="price-box"><span class="special-price"><span class="price">Rs 234,999.00</span></span>
+        <span class="old-price"><span class="price">Rs 266,999.00</span></span></div>
+      </div>
     </div>
   </li>
   <li class="item product product-item">
     <div class="product-item-info">
-      <a class="product-item-link" href="https://www.shophive.com/hp-15-fd1134nia-core-3-100u-8gb-512gb-ssd-15-6-fhd-freedos">
-        HP 15-FD1134NIA Core 3 100U 8GB RAM 512GB SSD 15.6" FHD FreeDOS 3.0</a>
-      <div class="price-box"><span class="price">Rs 148,900.00</span></div>
+      <a class="product photo product-item-photo" href="https://www.shophive.com/hp-15-fd1134nia-core-3-100u-8gb-512gb-ssd-15-6-fhd-freedos"><img src="hp.jpg" alt="HP 15"></a>
+      <div class="product details product-item-details">
+        <h2 class="product name product-item-name"><a href="https://www.shophive.com/hp-15-fd1134nia-core-3-100u-8gb-512gb-ssd-15-6-fhd-freedos">HP 15-FD1134NIA Core 3 100U 8GB RAM 512GB SSD 15.6" FHD FreeDOS 3.0</a></h2>
+        <div class="price-box"><span class="price">Rs 148,900.00</span></div>
+      </div>
     </div>
   </li>
   <li class="item product product-item">
     <div class="product-item-info">
-      <a class="product-item-link" href="https://www.shophive.com/acer-aspire-5-ryzen-7-7730u-16gb-1tb-ssd">
-        Acer Aspire 5 Ryzen 7 7730U 16GB RAM 1TB SSD 15.6 inch Windows 11 Home</a>
-      <div class="price-box"><span class="price">Rs 196,499.00</span></div>
+      <a class="product photo product-item-photo" href="https://www.shophive.com/acer-aspire-5-ryzen-7-7730u-16gb-1tb-ssd"><img src="acer.jpg" alt="Acer"></a>
+      <div class="product details product-item-details">
+        <h2 class="product name product-item-name"><a href="https://www.shophive.com/acer-aspire-5-ryzen-7-7730u-16gb-1tb-ssd">Acer Aspire 5 Ryzen 7 7730U 16GB RAM 1TB SSD 15.6 inch Windows 11 Home</a></h2>
+        <div class="price-box"><span class="price">Rs 196,499.00</span></div>
+      </div>
     </div>
   </li>
 </ol>

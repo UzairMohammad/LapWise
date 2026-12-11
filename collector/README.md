@@ -9,10 +9,20 @@ data badalta hai.
 
 Sirf do websites se, kyunke in dono ki ijazat (robots.txt / terms) hai:
 
-1. **Mega.pk** — naye laptops (`mega.pk/laptop-price-pakistan/`) aur
-   **used laptops** (`mega.pk/used/laptops/`). Used laptops yahin se
-   aayenge.
-2. **Shophive** — laptops (`shophive.com/laptops-computers/laptops`).
+1. **Mega.pk** — naye laptops (`mega.pk/laptop-price-pakistan/`,
+   pehli asal run mein 181 mile, 170 sahi nikle).
+2. **Shophive** — laptops
+   (`shophive.com/laptops-computers/laptops`, takreeban 233 products,
+   16 har page par, `?p=2` wali pagination). Sale walay card par do
+   prices hoti hain; program kam wali (asal) price leta hai.
+
+**Used laptops ka sach:** Mega.pk par used laptops ka section hai hi
+nahi — unka Refurbished Laptops page 11 Dec 2026 ko check kiya, wahan
+0 products the. Daraz par used bohat hain lekin wahan automated data
+lena mana hai (neeche dekho). Is liye **used laptops abhi kisi allowed
+source se nahi mil rahe** aur collector unhein laata bhi nahi. Koi
+ghalat URL bana kar nahi lagaya gaya. Jab koi allowed used source mile
+ga, tab add hoga.
 
 ## Tablets aur accessories kahan se aate hain?
 
@@ -25,12 +35,14 @@ Wohi do websites, wohi polite tareeqa:
   waghera) bhi mile hue hain, program unhein naam dekh kar alag kar deta
   hai, sirf asal tablets rehte hain. Jin cards par price nahi, woh bhi
   chhor diye jate hain.
-- **Mega.pk accessories** — sirf chuni hui subcategories: mouse (90),
-  keyboard (59), laptop bags/sleeves (70), chargers (19) aur
-  headphone/mic (87). Har subcategory se zyada se zyada 40 items.
-  Note: mouse ke ilawa baaki subcategory URLs pehli asal run par verify
-  karne hain; ghalat URL ho to woh source khaali reh jayega, baaki
-  chalte rahenge.
+- **Mega.pk accessories** — sirf chuni hui subcategories, sahi URLs
+  11 Dec 2026 ko verify kiye gaye: mouse (`mega.pk/mouse/`, 90),
+  keyboard (`mega.pk/laptopkeyboard/`, 70), laptop bags
+  (`mega.pk/laptopbag/`, 35), chargers (`mega.pk/laptopcharger/`, 60)
+  aur headphones (`mega.pk/headphones/`, 76). Har subcategory se
+  zyada se zyada 40 items. Pagination `/laptopkeyboard/2/` wali shakal
+  farz ki gayi hai (baaki Mega listings jaisi); agli run par confirm
+  ho jayegi.
 - **Shophive accessories** (`laptop-accessories`, 923 products) — saare
   nahi lete, zyada se zyada 100 items, taake site par bojh na pare aur
   dataset saaf rahe.
@@ -46,7 +58,9 @@ walay items skip ho jate hain.
   nahi karte — ye ghalat bhi hai aur viva mein pakra bhi jayega.
 - **Daraz** ki terms mein saaf likha hai ke automated tareeqe se data
   lena mana hai. Is liye Daraz se used laptop bhi nahi le sakte, chahe
-  wahan bohat hain. Used laptops Mega.pk se mil jayenge, wohi kaafi hai.
+  wahan bohat hain. Aur Mega.pk par used section hai hi nahi, to used
+  laptops filhaal collector mein nahi aate — ye baat viva mein saaf
+  kehni hai, overclaim nahi karna.
 
 ## Program polite (shareef) tareeqe se chalta hai
 
@@ -56,6 +70,10 @@ walay items skip ho jate hain.
 - Agar koi site 403 ya 429 error de (yani "ruk jao"), to program us site
   ko wahin chhor deta hai, zor nahi lagata.
 - Pages ki had hai (`--max-pages`), poori website nahi khangalta.
+- Agar kisi source se **0 listings** aayen to program saaf WARNING
+  likhta hai ke konsi source aur konsa URL khaali raha, taake khamoshi
+  se data ghayab na ho. Baaki sources chalte rehte hain, poori run
+  fail nahi hoti.
 
 ## Khud chalana ho to
 
@@ -88,23 +106,27 @@ Kaam ke options:
 
 ## Har 3 mahine baad khud update kaise hoga?
 
-PythonAnywhere ke free account par ek **scheduled task** milta hai jo roz
-chal sakta hai. Us mein ye command laga do:
+Asal collection **GitHub Actions** par chalti hai
+(`.github/workflows/update-data.yml`), kyunke PythonAnywhere free
+account se Mega.pk / Shophive tak access band hai. Workflow har mahine
+ki 5 tareekh ko check karti hai aur ye command chalati hai:
 
 ```
-python3 /home/uzairmuhammad/LapWise/collector/update_data.py --if-due --months 3
+python collector/update_data.py --if-due --months 3
 ```
 
-Phir hoga ye: task roz chalega, lekin `--if-due` ki wajah se program
+Phir hoga ye: check har mahine chalega, lekin `--if-due` ki wajah se program
 pehle `data_meta.json` mein dekhega ke aakhri update kab hua tha. Agar
 3 mahine nahi hue, to woh foran band ho jayega — koi scraping nahi hogi.
 Jis din 3 mahine pure honge, us din asal collection chalegi aur data
 update ho jayega. Yani scraping zyada se zyada har 3 mahine mein ek dafa.
 
-Ek note: PythonAnywhere free account se bahir ki websites tak access
-limited hota hai. Agar wahan se Mega.pk / Shophive na khulen, to yehi
-program apne computer par chala kar nayi CSV GitHub par daal do, phir
-website par `git pull` + Reload kar do — natija wohi hoga.
+- Ek note: PythonAnywhere free account se Mega.pk / Shophive tak
+  access band hai (11 Dec 2026 ko test mein proxy ne har request rok
+  di). Is liye asal collection **GitHub Actions** par chalti hai
+  (`.github/workflows/update-data.yml`): woh har mahine check karke,
+  3 mahine pure hon to, naya data repository mein save kar deti hai.
+  Phir website par `git pull` + Reload se naya data live ho jata hai.
 
 ## Data kahan save hota hai? Purana data kharab to nahi hoga?
 

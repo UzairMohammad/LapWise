@@ -8,11 +8,13 @@ the card structures observed on Mega.pk and Shophive on 2026-12-10.
 """
 
 import csv
+import io
 import json
 import sys
 import tempfile
 import unittest
 from datetime import date
+from contextlib import redirect_stderr
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -47,12 +49,35 @@ class MegaListingTests(unittest.TestCase):
         self.assertEqual(macbook["availability"], "Out of Stock")
 
 
-class MegaUsedListingTests(unittest.TestCase):
-    def test_used_cards_parse(self):
-        items = ud.parse_mega_listing(
-            load("mega_used_listing.html"), "https://www.mega.pk/used/laptops/")
-        self.assertEqual(len(items), 2)
-        self.assertEqual(items[0]["price"], 92999)
+class SourceUrlTests(unittest.TestCase):
+    """URLs verified live 2026-12-11 after the first real run."""
+
+    def test_laptop_source_urls(self):
+        urls = {s["name"]: s["listing_url"] for s in ud.SOURCES}
+        self.assertEqual(urls["Mega.pk (new)"],
+                         "https://www.mega.pk/laptop-price-pakistan/")
+        self.assertEqual(urls["Shophive"],
+                         "https://www.shophive.com/laptops-computers/laptops")
+        # No used-laptops source: Mega has none, Daraz prohibits it.
+        self.assertFalse(any("used" in u for u in urls.values()))
+
+    def test_product_source_urls(self):
+        urls = {s["name"]: s["listing_url"] for s in ud.PRODUCT_SOURCES}
+        self.assertEqual(urls["Mega.pk tablets"],
+                         "https://www.mega.pk/multimediatablets/")
+        self.assertEqual(urls["Shophive tablets"],
+                         "https://www.shophive.com/tablets")
+        self.assertEqual(urls["Shophive accessories"],
+                         "https://www.shophive.com/laptops-computers/laptop-accessories")
+        self.assertEqual(urls["Mega.pk mouse"], "https://www.mega.pk/mouse/")
+        self.assertEqual(urls["Mega.pk keyboard"],
+                         "https://www.mega.pk/laptopkeyboard/")
+        self.assertEqual(urls["Mega.pk laptop bags"],
+                         "https://www.mega.pk/laptopbag/")
+        self.assertEqual(urls["Mega.pk chargers"],
+                         "https://www.mega.pk/laptopcharger/")
+        self.assertEqual(urls["Mega.pk headphone/mic"],
+                         "https://www.mega.pk/headphones/")
 
 
 class ShophiveListingTests(unittest.TestCase):
@@ -67,6 +92,12 @@ class ShophiveListingTests(unittest.TestCase):
     def test_rs_price_format(self):
         self.assertEqual(self.items[0]["price"], 234999)
         self.assertEqual(self.items[1]["price"], 148900)
+
+    def test_sale_card_takes_lower_current_price(self):
+        # First card: -12% badge, Rs 234,999 current vs Rs 266,999 old.
+        self.assertEqual(self.items[0]["price"], 234999)
+        self.assertEqual(
+            ud.current_price("Rs 234,999.00 Rs 266,999.00"), 234999)
 
 
 class ProductPageTests(unittest.TestCase):
@@ -108,16 +139,19 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(row["Usage_Category"], "Gaming / 3D Workstation")
         self.assertTrue(ud.is_valid(row))
 
-    def test_used_source_sets_used_condition(self):
+    def test_used_condition_from_source(self):
+        used_source = {"name": "Used (test)", "retailer": "Mega.pk",
+                       "condition": "Used", "kind": "mega"}
         row = self._row("mega_used_listing.html", ud.parse_mega_listing,
-                        "https://www.mega.pk/used/laptops/", ud.SOURCES[1])
+                        "https://www.mega.pk/laptop-price-pakistan/",
+                        used_source)
         self.assertEqual(row["Brand"], "Dell")
         self.assertEqual(row["Laptop_Condition"], "Used")
 
     def test_shophive_title_specs_extracted(self):
         row = self._row("shophive_listing.html", ud.parse_shophive_listing,
                         "https://www.shophive.com/laptops-computers/laptops",
-                        ud.SOURCES[2])
+                        ud.SOURCES[1])
         self.assertEqual(row["Brand"], "ASUS")
         self.assertEqual(row["Processor_Model"], "Core i5-12500H")
         self.assertEqual(row["RAM_GB"], 16)
@@ -130,7 +164,7 @@ class NormalizeTests(unittest.TestCase):
         items = ud.parse_shophive_listing(
             load("shophive_listing.html"),
             "https://www.shophive.com/laptops-computers/laptops")
-        row = ud.normalize(items[2], ud.SOURCES[2],
+        row = ud.normalize(items[2], ud.SOURCES[1],
                            "https://www.shophive.com/laptops-computers/laptops",
                            today=TODAY)
         self.assertEqual(row["Storage_GB"], 1024)
@@ -309,6 +343,23 @@ class ProductWriteTests(unittest.TestCase):
             [ud.normalize_product(raw, source)] * 2)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["Product_ID"], "TAB-LIVE-001")
+
+
+class ZeroListingWarningTests(unittest.TestCase):
+    def test_zero_source_warns_but_continues(self):
+        class EmptyFetcher:
+            request_count = 0
+            def get(self, url):
+                self.request_count += 1
+                return "<html><body>No products</body></html>"
+        err = io.StringIO()
+        with redirect_stderr(err):
+            rows, counts = ud.collect(EmptyFetcher(), max_pages=1,
+                                      limit=None, enrich=False, today=TODAY)
+        self.assertEqual(rows, [])
+        self.assertTrue(all(v == 0 for v in counts.values()))
+        self.assertIn("WARNING", err.getvalue())
+        self.assertIn("0 listings", err.getvalue())
 
 
 if __name__ == "__main__":

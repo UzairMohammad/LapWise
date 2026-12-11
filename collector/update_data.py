@@ -5,10 +5,10 @@ Fetches laptop listings from two sources whose robots.txt / terms allow
 automated access, and normalizes them into the LapWise dataset schema:
 
   * Mega.pk   - new laptops   https://www.mega.pk/laptop-price-pakistan/
-  * Mega.pk   - used laptops  https://www.mega.pk/used/laptops/
-                TODO(verify): exact used-laptops path/pagination shape was
-                reported as /used/laptops/ with /used/laptops/2/ style
-                pagination; confirm on the live site before first real run.
+  (Used laptops: Mega.pk has no used-laptops section - its Refurbished
+   Laptops page showed 0 products on 2026-12-11 - and Daraz, the big
+   used source, prohibits automated collection. So used laptops are
+   currently NOT collected; do not invent a used URL.)
   * Shophive  - laptops       https://www.shophive.com/laptops-computers/laptops
                 (pagination via ?p=2, ?p=3, ...)
   * Mega.pk   - tablets       https://www.mega.pk/multimediatablets/
@@ -60,7 +60,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-COLLECTOR_VERSION = "0.2.0"
+COLLECTOR_VERSION = "0.2.1"
 USER_AGENT = (
     "LapWiseDataCollector/0.1 "
     "(+https://github.com/UzairMohammad/LapWise; educational student project; "
@@ -91,16 +91,6 @@ SOURCES = [
         "kind": "mega",
         "listing_url": "https://www.mega.pk/laptop-price-pakistan/",
         # page 1 is the base URL, page N is base + "N/"
-        "page_url": lambda base, n: base if n == 1 else f"{base}{n}/",
-    },
-    {
-        "name": "Mega.pk (used)",
-        "retailer": "Mega.pk",
-        "condition": "Used",
-        "kind": "mega",
-        # TODO(verify): confirm this exact path and its pagination shape
-        # (/used/laptops/2/) on the live site before the first real run.
-        "listing_url": "https://www.mega.pk/used/laptops/",
         "page_url": lambda base, n: base if n == 1 else f"{base}{n}/",
     },
     {
@@ -188,6 +178,32 @@ def parse_price(text: str, min_value: int = 5_000) -> int | None:
     except ValueError:
         return None
     return value if min_value <= value <= 5_000_000 else None
+
+
+def parse_prices(text: str, min_value: int = 5_000) -> list[int]:
+    """All Rs/PKR amounts in text, in order (sale cards show two)."""
+    values = []
+    for m in re.finditer(r"(?:Rs\.?|PKR)\s*([\d,]{3,})", text or "", re.I):
+        try:
+            v = int(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if min_value <= v <= 5_000_000:
+            values.append(v)
+    for m in re.finditer(r"([\d,]{3,})\s*(?:-|/)?\s*PKR", text or "", re.I):
+        try:
+            v = int(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if min_value <= v <= 5_000_000 and v not in values:
+            values.append(v)
+    return values
+
+
+def current_price(text: str, min_value: int = 5_000) -> int | None:
+    """Current selling price: on sale cards the lower of the two prices."""
+    prices = parse_prices(text, min_value)
+    return min(prices) if prices else None
 
 
 def extract_brand_model(title: str) -> tuple[str, str]:
@@ -400,7 +416,7 @@ def parse_mega_listing(html: str, base_url: str) -> list[dict]:
         if not title:
             heading = card.find(["h2", "h3", "h4"]) if card else None
             title = clean_text(heading.get_text(" ", strip=True)) if heading else ""
-        price = parse_price(text)
+        price = current_price(text)
         if not title or price is None:
             continue
         seen.add(href)
@@ -422,8 +438,11 @@ def _shophive_card(anchor):
     for _ in range(6):
         if node is None:
             break
-        classes = " ".join(node.get("class", [])) if hasattr(node, "get") else ""
-        if "product-item" in classes and "product-items" not in classes:
+        classes = node.get("class", []) if hasattr(node, "get") else []
+        # Exact class token only: "product-item-name" (the h2 title) and
+        # "product-items" (the grid) must NOT match - matching the title
+        # element was why Shophive returned 0 listings on the first run.
+        if "product-item" in classes:
             return node
         node = node.parent
     return anchor.parent
@@ -432,13 +451,16 @@ def parse_shophive_listing(html: str, base_url: str,
                            min_price: int = 5_000) -> list[dict]:
     """Parse a Shophive (Magento) listing page into raw listing dicts.
 
-    Cards carry a long spec-heavy title and a price like "Rs 160,999.00";
-    product URLs are root-level slugs.
+    Observed live 2026-12-11: server-rendered cards with an image link
+    plus an h2 name link to a root-level slug (https://www.shophive.com/
+    <slug>), price text like "Rs 1,399,999.00"; sale cards show a -12%
+    badge and a second, higher Rs price (the current price is the lower
+    one). Titles are long and spec-heavy.
     """
     soup = BeautifulSoup(html, "html.parser")
     results, seen = [], set()
-    anchors = soup.select("a.product-item-link, .product-item a[href], "
-                          "li.product-item a[href]")
+    anchors = soup.select("a.product-item-link, .product-item-name a[href], "
+                          ".product-item h2 a[href], li.product-item h2 a[href]")
     if not anchors:  # generic fallback: any anchor whose card has an Rs price
         anchors = soup.find_all("a", href=True)
     for anchor in anchors:
@@ -451,7 +473,11 @@ def parse_shophive_listing(html: str, base_url: str,
         card = _shophive_card(anchor)
         text = clean_text(card.get_text(" ", strip=True)) if card else ""
         title = clean_text(anchor.get("title") or anchor.get_text(" ", strip=True))
-        price = parse_price(text, min_price)
+        if len(title) < 8 and card:
+            heading = card.find("h2")
+            if heading:
+                title = clean_text(heading.get_text(" ", strip=True))
+        price = current_price(text, min_price)
         if len(title) < 8 or price is None or re.search(
                 r"coming soon", text, re.I):
             continue
@@ -716,10 +742,11 @@ PRODUCT_BRANDS = [
     "Audionic", "Ronin", "Dany", "Dahua", "Microsoft", "Google", "OnePlus",
 ]
 
-# Mega accessory subcategory slugs: /mouse/ was verified live 2026-12-11;
-# the others are assumed from the subcategory names shown on
-# /laptopaccessories/ and MUST be verified on the first real run
-# (TODO(verify)). A wrong slug simply yields 0 listings for that source.
+# Mega accessory subcategory slugs verified live 2026-12-11:
+# mouse /mouse/ (90), keyboard /laptopkeyboard/ (70), bags /laptopbag/
+# (35), chargers /laptopcharger/ (60), headphones /headphones/ (76).
+# Pagination assumed /<slug>/2/ style like other Mega listings
+# (TODO(verify) on next run).
 PRODUCT_SOURCES = [
     {"name": "Mega.pk tablets", "retailer": "Mega.pk", "kind": "mega",
      "category": "Tablet", "type": "Tablet", "cap_group": "tablets",
@@ -734,26 +761,25 @@ PRODUCT_SOURCES = [
      "source_cap": 40,
      "listing_url": "https://www.mega.pk/mouse/",
      "page_url": lambda base, n: base if n == 1 else f"{base}{n}/"},
-    # TODO(verify) slugs below on first real run.
     {"name": "Mega.pk keyboard", "retailer": "Mega.pk", "kind": "mega",
      "category": "Accessory", "type": "Keyboard", "cap_group": "accessories",
      "source_cap": 40,
-     "listing_url": "https://www.mega.pk/keyboard/",
+     "listing_url": "https://www.mega.pk/laptopkeyboard/",
      "page_url": lambda base, n: base if n == 1 else f"{base}{n}/"},
     {"name": "Mega.pk laptop bags", "retailer": "Mega.pk", "kind": "mega",
      "category": "Accessory", "type": "Bag", "cap_group": "accessories",
      "source_cap": 40,
-     "listing_url": "https://www.mega.pk/laptop-bags-sleeves/",
+     "listing_url": "https://www.mega.pk/laptopbag/",
      "page_url": lambda base, n: base if n == 1 else f"{base}{n}/"},
     {"name": "Mega.pk chargers", "retailer": "Mega.pk", "kind": "mega",
      "category": "Accessory", "type": "Charger", "cap_group": "accessories",
      "source_cap": 40,
-     "listing_url": "https://www.mega.pk/chargers/",
+     "listing_url": "https://www.mega.pk/laptopcharger/",
      "page_url": lambda base, n: base if n == 1 else f"{base}{n}/"},
     {"name": "Mega.pk headphone/mic", "retailer": "Mega.pk", "kind": "mega",
      "category": "Accessory", "type": "Audio", "cap_group": "accessories",
      "source_cap": 40,
-     "listing_url": "https://www.mega.pk/headphone-mic/",
+     "listing_url": "https://www.mega.pk/headphones/",
      "page_url": lambda base, n: base if n == 1 else f"{base}{n}/"},
     {"name": "Shophive accessories", "retailer": "Shophive", "kind": "shophive",
      "category": "Accessory", "type": "", "cap_group": "accessories",
@@ -821,7 +847,7 @@ def parse_mega_product_listing(html: str, base_url: str) -> list[dict]:
         if not title and card:
             heading = card.find(["h2", "h3", "h4"])
             title = clean_text(heading.get_text(" ", strip=True)) if heading else ""
-        price = parse_price(text, min_value=100)
+        price = current_price(text, min_value=100)
         if len(title) < 5 or price is None or re.search(r"coming soon", text, re.I):
             continue
         bullets = [clean_text(li.get_text(" ", strip=True))
@@ -983,6 +1009,10 @@ def collect_products(fetcher: PoliteFetcher, max_pages: int,
                 collected += 1
                 group_counts[group] += 1
         counts[source["name"]] = collected
+        if collected == 0:
+            print(f"  WARNING: source '{source['name']}' returned 0 listings "
+                  f"from {source['listing_url']} - check the URL/parser; "
+                  f"continuing with other sources.", file=sys.stderr)
     return deduplicate_products(rows), counts
 
 
@@ -1032,6 +1062,10 @@ def collect(fetcher: PoliteFetcher, max_pages: int, limit: int | None,
             source_rows.append(row)
         rows.extend(source_rows)
         source_counts[source["name"]] = len(source_rows)
+        if not source_rows:
+            print(f"  WARNING: source '{source['name']}' returned 0 listings "
+                  f"from {source['listing_url']} - check the URL/parser; "
+                  f"continuing with other sources.", file=sys.stderr)
         if limit and len(rows) >= limit:
             break
     return rows, source_counts
